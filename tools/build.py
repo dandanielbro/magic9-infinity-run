@@ -1,0 +1,157 @@
+"""產生 docs/ 裡的三個頁面：python3 tools/build.py（內容都在這個檔案裡改）"""
+import os
+OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','docs')
+BASE='https://dandanielbro.github.io/magic9-infinity-run/'   # 換網域時改這裡
+PREVIEW=True   # 內容定案、正式上線時改成 False：拿掉預覽提示並允許 Google 收錄
+T='<span class="tbd">待確認</span>'
+NAME='讓愛無限・讓夢飛行 6K 公益路跑'
+i=lambda n:f'<svg class="i" aria-hidden="true"><use href="assets/icons.svg#{n}"/></svg>'
+
+def page(fn,title,desc,body,dock=False):
+    robots='<meta name="robots" content="noindex">' if PREVIEW else ''
+    notice='<p class="notice">網站預覽版，標示「待確認」的內容尚未定案，目前還沒有開放報名。</p>' if PREVIEW else ''
+    canon=BASE+('' if fn=='index.html' else fn)
+    html=f'''<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+{robots}
+<link rel="canonical" href="{canon}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{BASE}assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#B5368F">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;1,800&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body{' class="has-dock"' if dock else ''}>
+<a class="skip" href="#main">跳到主要內容</a>
+{notice}
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/logo.webp" width="480" height="326" alt=""><span>Magic 9 Infinity Run</span></a>
+<nav aria-label="主選單"><a href="index.html#guide">活動簡章</a><a href="index.html#contact">聯絡我們</a><a href="lookup.html">報名查詢</a></nav>
+</div></header>
+{body}
+<footer><div class="wrap"><p>{NAME}<br>主辦單位：（待公布）</p><p><a href="register.html#privacy">個人資料使用說明</a></p></div></footer>
+{'<div class="dock"><a class="btn" href="register.html" data-register><b>我要報名</b></a></div>' if dock else ''}
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+'''
+    open(os.path.join(OUT,fn),'w').write(html)
+
+def sec(id,h,body,cls=''):
+    return f'<section id="{id}"{f" class={cls}" if cls else ""}><div class="wrap sec"><h2>{h}</h2><div>{body}</div></div></section>\n'
+def acc(items): return ''.join(f'<details><summary>{a}</summary><div>{b}</div></details>' for a,b in items)
+def ul(*x): return '<ul>'+''.join(f'<li>{a}</li>' for a in x)+'</ul>'
+
+TABS=[('pack','活動懶人包'),('why','公益初衷'),('guide','活動簡章'),('flow','當日流程'),('gift','紀念品'),('route','活動路線'),('rules','活動規範'),('contact','聯絡我們')]
+spec=[('活動日期','2027/2/20（星期六）'),
+ ('活動地點',f'待公布{T}'),('起跑時間',f'待公布{T}'),('限制時間',f'待公布{T}'),
+ ('開放名額','550 人，額滿為止'),('報名費用',f'待公布{T}'),
+ ('報名資格',f'不限年齡，未滿 18 歲需填寫法定代理人{T}'),
+ ('報名截止',f'待公布，額滿會提前截止{T}'),
+ ('參加禮',f'號碼布、活動 T 恤{T}'),('完賽禮',f'完賽獎牌、補給品{T}')]
+gifts=[('t-shirt','活動 T 恤','--sky'),('identification-badge','號碼布','--violet'),('medal','完賽獎牌','--orange'),('drop','補給品','--pink')]
+flow=[('07:00','報到、寄物'),('07:40','開場、暖身'),('08:00','6K 起跑'),('09:30','完賽、領取完賽禮'),('10:00','公益成果分享、合影')]
+
+index=f'''<main id="main">
+<div class="hero"><picture><source media="(max-width:820px)" srcset="assets/hero-mobile.webp" width="705" height="1213"><img src="assets/hero.webp" width="1536" height="866" fetchpriority="high" alt="6K 公益路跑主視覺：媽媽牽著孩子一起向前跑，活動時間 2 月 20 日"></picture></div>
+<div class="wrap intro">
+<div>
+<h1><span>讓愛無限・</span><span>讓夢飛行</span><br><span>6K 公益路跑</span></h1>
+<ul class="facts">
+<li>{i('calendar-blank')}<span>2027-02-20（星期六）</span></li>
+<li>{i('flag')}<span>6K</span></li>
+<li>{i('map-pin')}<span>活動地點待公布{T}</span></li>
+</ul>
+<button class="share" type="button" data-share>{i('share-network')}<span>分享活動</span></button>
+<div class="quota" data-quota hidden>
+<p><span>已報名 <b data-count></b> / <span data-capacity></span> 人<span class="tbd" data-demo-only hidden>示範數字</span></span><span data-left></span></p>
+<progress aria-label="報名進度"></progress>
+</div>
+</div>
+<aside>
+<div class="count" data-countdown><h2>活動倒數</h2><ol><li><b>0</b>天</li><li><b>0</b>時</li><li><b>0</b>分</li><li><b>0</b>秒</li></ol></div>
+<a class="btn" href="register.html" data-register><b>我要報名</b><small>Register Now</small></a>
+<a class="btn second" href="lookup.html"><b>報名查詢</b><small>Registration Inquiry</small></a>
+</aside>
+</div>
+<nav class="tabs" aria-label="活動資訊"><div class="wrap">{''.join(f'<a href="#{a}">{b}</a>' for a,b in TABS)}</div></nav>
+'''
+index+=sec('pack','活動懶人包','<table class="spec"><caption><i>6K</i>公益路跑</caption><tbody>'+''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a,b in spec)+'</tbody></table>')
+index+=sec('why','公益初衷',f'''<p class="lead">牽起身邊的人，一起跑這 6 公里。每一份報名，都是一次支持公益的行動。</p>
+<ul class="pillars">
+<li style="--c:var(--pink)"><h3>公益支持</h3><p>受助單位與捐助方式待公布{T}</p></li>
+<li style="--c:var(--violet)"><h3>健康路跑</h3><p>6 公里，用自己的步調完成。</p></li>
+<li style="--c:var(--orange)"><h3>愛心共好</h3><p>歡迎親子、朋友、同事結伴參加。</p></li>
+</ul>''','sky')
+index+=sec('guide','活動簡章',acc([
+ ('報名方式',ul('線上填寫報名表，一人填一份。','送出後會取得報名編號，並收到通知信。','主辦單位確認後，報名狀態會改為「已確認」。','名額 550 人，額滿後系統會自動停止報名。')),
+ ('報名費用與繳費',f'<p>費用、繳費方式與期限待公布。{T}</p>'),
+ ('報到方式',f'<p>報到時間、地點與應備證件待公布。{T}</p>'),
+ ('退費與轉讓',f'<p>退費期限、手續費與名額轉讓規則待公布。{T}</p>'),
+ ('天候與延期',f'<p>遇颱風、豪雨等狀況的停辦或延期方式待公布。{T}</p>')]))
+index+=sec('flow',f'當日流程<br><span class="tbd" style="margin:0">示意時間</span>','<ol class="time">'+''.join(f'<li><time>{a}</time><span>{b}</span></li>' for a,b in flow)+'</ol>')
+index+=sec('gift','紀念品',f'<p class="lead">品項與樣式以主辦單位最後公布為準。{T}</p><ul class="gifts">'+''.join(f'<li style="--c:var({c})"><div>{i(n)}</div>{t}</li>' for n,t,c in gifts)+'</ul>')
+index+=sec('route','活動路線',f'''<div class="slot">{i('map-trifold')}<p>6K 路線圖預留位置</p></div>
+<ul class="way"><li>{i('train-simple')}<span>大眾運輸：待公布{T}</span></li><li>{i('car')}<span>開車與停車：待公布{T}</span></li></ul>''')
+index+=sec('rules',f'活動規範<br><span class="tbd" style="margin:0">草稿待確認</span>',acc([
+ ('健康與安全',ul('請先評估自己的身體狀況，有心血管疾病、氣喘等病史者，請先詢問醫師。','活動前充足睡眠、吃早餐並補充水分。','途中感到不適請立刻停下，向最近的工作人員求助。')),
+ ('兒童參加',ul('兒童請由成人全程陪同。','未滿 18 歲報名時，需填寫法定代理人姓名。')),
+ ('號碼布',ul('號碼布請別在胸前，不要遮住號碼。','號碼布背面請填寫緊急聯絡人。')),
+ ('活動保險','<p>保險內容、保額與理賠範圍待公布。</p>'),
+ ('攝影與肖像','<p>活動現場會有攝影。照片用途與不願入鏡的處理方式待公布。</p>')]))
+index+=sec('contact','聯絡我們',f'''<ul class="facts" style="margin:0">
+<li>{i('users-three')}<span>主辦單位：待公布{T}</span></li>
+<li>{i('phone')}<span>電話：待公布{T}</span></li>
+<li>{i('envelope-simple')}<span>Email：待公布{T}</span></li></ul>''')+'</main>'
+page('index.html',f'{NAME}｜2027/2/20','2027 年 2 月 20 日 6K 公益路跑，名額 550 人。查看活動簡章、路線、紀念品與線上報名。',index,True)
+
+DEMO='<p class="warn" data-demo-only hidden>示範模式：可以試填，但資料不會送出，也不會儲存。</p>'
+reg=f'''<main id="main" class="page">
+<h1>線上報名</h1><p>2027 年 2 月 20 日 6K 公益路跑，一人填一份。</p>{DEMO}
+<div id="register-blocked" class="result" hidden><h2>報名已額滿</h2><p style="margin-top:8px">目前無法送出新的報名。已經報名的跑者可以查詢報名狀態。</p><a class="btn" href="lookup.html">報名查詢</a><a class="btn second" href="index.html">回活動首頁</a></div>
+<div id="register-done" class="result" hidden><h2 tabindex="-1">已收到報名</h2>
+<dl><dt>報名編號</dt><dd data-result-id></dd><dt>姓名</dt><dd data-result-name></dd><dt>狀態</dt><dd>待確認</dd></dl>
+<p>請記下報名編號，查詢時會用到。主辦單位確認後會再通知你。</p>
+<button class="btn" type="button" id="register-again">幫下一位家人或朋友報名</button><a class="btn second" href="index.html">回活動首頁</a></div>
+<form id="register-form">
+<fieldset><legend>參加者</legend>
+<div class="two"><div class="f"><label for="name">姓名</label><input id="name" name="name" required maxlength="40" autocomplete="name"></div>
+<div class="f" role="radiogroup" aria-labelledby="gl"><span id="gl">性別</span><div class="radios"><label><input type="radio" name="gender" value="男" required>男</label><label><input type="radio" name="gender" value="女">女</label><label><input type="radio" name="gender" value="其他">其他</label></div></div></div>
+<div class="two"><div class="f"><label for="birthday">出生日期</label><input id="birthday" name="birthday" type="date" min="1920-01-01" required autocomplete="bday"></div>
+<div class="f"><label for="size">T 恤尺寸</label><select id="size" name="size" required><option value="">請選擇</option>{''.join(f'<option>{s}</option>' for s in ['兒童 120','兒童 140','XS','S','M','L','XL','2XL','3XL'])}</select><small>尺寸表待公布</small></div></div>
+<div class="f" id="guardian-field" hidden><label for="guardian">法定代理人姓名</label><input id="guardian" name="guardian" maxlength="40"><small>參加者活動當天未滿 18 歲，需由法定代理人同意報名。</small></div>
+</fieldset>
+<fieldset><legend>聯絡方式</legend>
+<div class="two"><div class="f"><label for="phone">手機</label><input id="phone" name="phone" type="tel" inputmode="numeric" pattern="09[0-9]{{8}}" title="請輸入 09 開頭的 10 位數字" placeholder="0912345678" required autocomplete="tel-national"></div>
+<div class="f"><label for="email">Email</label><input id="email" name="email" type="email" maxlength="120" required autocomplete="email"></div></div>
+<div class="two"><div class="f"><label for="ename">緊急聯絡人</label><input id="ename" name="emergencyName" maxlength="40" required></div>
+<div class="f"><label for="ephone">緊急聯絡人電話</label><input id="ephone" name="emergencyPhone" type="tel" pattern="0[0-9\\-]{{8,12}}" title="請輸入 0 開頭的電話號碼" required></div></div>
+</fieldset>
+<div class="privacy" id="privacy"><h3>個人資料使用說明</h3><p>主辦單位（名稱待公布）蒐集姓名、性別、出生日期、聯絡方式與緊急聯絡人，用於報名確認、活動通知、保險與現場緊急聯絡，在臺灣境內使用，保存至活動結束後（期限待公布）。你可以向主辦單位要求查詢、更正、停止使用或刪除。不提供必填資料，將無法完成報名。</p></div>
+<label class="agree"><input type="checkbox" name="consent" required><span>我已閱讀個人資料使用說明與活動規範，並同意報名。替未成年人報名時，我是其法定代理人或已取得其同意。</span></label>
+<div class="hp" aria-hidden="true"><label>請留空<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="err" role="alert" data-error hidden></p>
+<button class="btn" type="submit">送出報名</button>
+</form></main>'''
+page('register.html',f'線上報名｜{NAME}','6K 公益路跑線上報名，名額 550 人，額滿為止。',reg)
+
+look=f'''<main id="main" class="page"><h1>報名查詢</h1><p>輸入報名編號與報名時填的手機。</p>{DEMO}
+<form id="lookup-form"><div class="two"><div class="f"><label for="id">報名編號</label><input id="id" name="id" required maxlength="20" autocomplete="off" placeholder="M9-0001-ABCD"></div>
+<div class="f"><label for="phone">手機</label><input id="phone" name="phone" type="tel" inputmode="numeric" pattern="09[0-9]{{8}}" title="請輸入 09 開頭的 10 位數字" required autocomplete="tel-national"></div></div>
+<p class="err" role="alert" data-error hidden></p><button class="btn" type="submit">查詢</button></form>
+<div class="result" id="lookup-result" role="status" hidden><h2>查詢結果</h2><dl style="margin-bottom:0"><dt>報名編號</dt><dd data-l-id></dd><dt>姓名</dt><dd data-l-name></dd><dt>狀態</dt><dd data-l-status></dd></dl></div></main>'''
+page('lookup.html',f'報名查詢｜{NAME}','查詢 6K 公益路跑的報名狀態。',look)
