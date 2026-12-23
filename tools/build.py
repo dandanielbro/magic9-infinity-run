@@ -57,14 +57,16 @@ def acc(items): return ''.join(f'<details><summary>{a}</summary><div>{b}</div></
 def ul(*x): return '<ul>'+''.join(f'<li>{a}</li>' for a in x)+'</ul>'
 
 TABS=[('pack','活動懶人包'),('why','公益初衷'),('guide','活動簡章'),('flow','當日流程'),('gift','紀念品'),('route','活動路線'),('rules','活動規範'),('contact','聯絡我們')]
-spec=[('活動日期','2027/2/20（星期六）'),
- ('活動地點',f'待公布{T}'),('起跑時間',f'待公布{T}'),('限制時間',f'待公布{T}'),
+spec=[('活動名稱','69∞ 讓愛無限・讓夢飛行 6K 公益路跑'),('活動日期','2027/2/20（星期六）<span class="tbd">年份待確認</span>'),
+ ('參加對象','親子家庭、一般民眾、企業團隊'),('活動形式',f'非競速，陪伴式完賽{T}'),
+ ('活動地點',f'待公布{T}'),('起跑時間',f'08:30 前分批起跑{T}'),('限制時間',f'預計 10:30 前完賽{T}'),
  ('開放名額','550 人，額滿為止'),('報名費用',f'待公布{T}'),
- ('報名資格',f'不限年齡，未滿 18 歲需填寫法定代理人{T}'),
+ ('報名資格',f'未滿 18 歲需監護人同意並有人陪同{T}'),
  ('報名截止',f'待公布，額滿會提前截止{T}'),
- ('參加禮',f'號碼布、活動 T 恤{T}'),('完賽禮',f'完賽獎牌、補給品{T}')]
-gifts=[('t-shirt','活動 T 恤','--sky'),('identification-badge','號碼布','--violet'),('medal','完賽獎牌','--orange'),('drop','補給品','--pink')]
-flow=[('07:00','報到、寄物'),('07:40','開場、暖身'),('08:00','6K 起跑'),('09:30','完賽、領取完賽禮'),('10:00','公益成果分享、合影')]
+ ('參加禮',f'號碼布、紀念 T 恤{T}'),('完賽禮',f'完賽證明{T}')]
+gifts=[('t-shirt','紀念 T 恤','--sky'),('identification-badge','號碼布','--violet'),('seal-check','完賽證明','--orange'),('drop','補給品','--pink')]
+flow=[('07:00','報到、物資領取、公益展示'),('08:00','開幕、公益理念介紹、暖身'),('08:20','安全宣導、分批起跑'),('08:30','6K 路跑、補給及沿線引導'),('10:30','完賽紀念、夢想留言牆'),('11:00','公益分享、感謝合作夥伴、閉幕')]
+feat=[('夢想留言牆','寫下你的夢想，或留給孩子一句祝福。','--pink'),('親子同行','家長和孩子一起完成，依體力調整步行速度。','--violet'),('公益交流區','認識合作單位的服務，以及支持的方式。','--orange')]
 
 index=f'''<main id="main">
 <div class="hero"><picture><source media="(max-width:820px)" srcset="assets/hero-mobile.webp" width="1086" height="1448"><img src="assets/hero.webp" width="1672" height="941" fetchpriority="high" alt="6K 公益路跑主視覺：媽媽牽著孩子一起向前跑，活動時間 2 月 20 日"></picture></div>
@@ -72,7 +74,7 @@ index=f'''<main id="main">
 <div>
 <h1><span>讓愛無限・</span><span>讓夢飛行</span><br><span>6K 公益路跑</span></h1>
 <ul class="facts">
-<li>{i('calendar-blank')}<span>2027-02-20（星期六）</span></li>
+<li>{i('calendar-blank')}<span>2027-02-20（星期六）<span class="tbd">年份待確認</span></span></li>
 <li>{i('flag')}<span>6K</span></li>
 <li>{i('map-pin')}<span>活動地點待公布{T}</span></li>
 </ul>
@@ -91,11 +93,11 @@ index=f'''<main id="main">
 <nav class="tabs" aria-label="活動資訊"><div class="wrap">{''.join(f'<a href="#{a}">{b}</a>' for a,b in TABS)}</div></nav>
 '''
 index+=sec('pack','活動懶人包','<table class="spec"><caption><i>6K</i>公益路跑</caption><tbody>'+''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a,b in spec)+'</tbody></table>')
-index+=sec('why','公益初衷',f'''<p class="lead">牽起身邊的人，一起跑這 6 公里。每一份報名，都是一次支持公益的行動。</p>
+index+=sec('why','公益初衷',f'''<p class="lead">我們不只是為孩子的夢想而跑，更是陪伴孩子一起創造夢想。邀請家庭、社區與企業一起參加，把運動變成支持孩子探索夢想的行動。</p>
 <ul class="pillars">
-<li style="--c:var(--pink)"><h3>公益支持</h3><p>受助單位與捐助方式待公布{T}</p></li>
-<li style="--c:var(--violet)"><h3>健康路跑</h3><p>6 公里，用自己的步調完成。</p></li>
-<li style="--c:var(--orange)"><h3>愛心共好</h3><p>歡迎親子、朋友、同事結伴參加。</p></li>
+<li style="--c:var(--pink)"><h3>公益支持</h3><p>串聯兒少公益資源。受助單位與捐助方式待公布{T}</p></li>
+<li style="--c:var(--violet)"><h3>健康路跑</h3><p>親子與一般民眾一起運動，重視安全與參與，不比速度。</p></li>
+<li style="--c:var(--orange)"><h3>愛心共好</h3><p>志工、企業與社區一起出力，讓公益延續下去。</p></li>
 </ul>''','sky')
 index+=sec('guide','活動簡章',acc([
  ('報名方式',ul('線上填寫報名表，一人填一份。','送出後會取得報名編號，並收到通知信。','主辦單位確認後，報名狀態會改為「已確認」。','名額 550 人，額滿後系統會自動停止報名。')),
@@ -103,13 +105,13 @@ index+=sec('guide','活動簡章',acc([
  ('報到方式',f'<p>報到時間、地點與應備證件待公布。{T}</p>'),
  ('退費與轉讓',f'<p>退費期限、手續費與名額轉讓規則待公布。{T}</p>'),
  ('天候與延期',f'<p>遇颱風、豪雨等狀況的停辦或延期方式待公布。{T}</p>')]))
-index+=sec('flow',f'當日流程<br><span class="tbd" style="margin:0">示意時間</span>','<ol class="time">'+''.join(f'<li><time>{a}</time><span>{b}</span></li>' for a,b in flow)+'</ol>')
+index+=sec('flow',f'當日流程<br><span class="tbd" style="margin:0">時間待確認</span>','<ol class="time">'+''.join(f'<li><time>{a}</time><span>{b}</span></li>' for a,b in flow)+f'</ol><h3 class="sub">特色活動{T}</h3><ul class="pillars">'+''.join(f'<li style="--c:var({c})"><h3>{a}</h3><p>{b}</p></li>' for a,b,c in feat)+'</ul>')
 index+=sec('gift','紀念品',f'<p class="lead">品項與樣式以主辦單位最後公布為準。{T}</p><ul class="gifts">'+''.join(f'<li style="--c:var({c})"><div>{i(n)}</div>{t}</li>' for n,t,c in gifts)+'</ul>')
 index+=sec('route','活動路線',f'''<div class="slot">{i('map-trifold')}<p>6K 路線圖預留位置</p></div>
 <ul class="way"><li>{i('train-simple')}<span>大眾運輸：待公布{T}</span></li><li>{i('car')}<span>開車與停車：待公布{T}</span></li></ul>''')
 index+=sec('rules',f'活動規範<br><span class="tbd" style="margin:0">草稿待確認</span>',acc([
  ('健康與安全',ul('請先評估自己的身體狀況，有心血管疾病、氣喘等病史者，請先詢問醫師。','活動前充足睡眠、吃早餐並補充水分。','途中感到不適請立刻停下，向最近的工作人員求助。')),
- ('兒童參加',ul('兒童請由成人全程陪同。','未滿 18 歲報名時，需填寫法定代理人姓名。')),
+ ('兒童參加',ul('未成年人需監護人同意，並有適當陪同。','報名時請填寫法定代理人姓名。','途中可以用走的，依孩子的體力調整速度。')),
  ('號碼布',ul('號碼布請別在胸前，不要遮住號碼。','號碼布背面請填寫緊急聯絡人。')),
  ('活動保險','<p>保險內容、保額與理賠範圍待公布。</p>'),
  ('攝影與肖像','<p>活動現場會有攝影。照片用途與不願入鏡的處理方式待公布。</p>')]))

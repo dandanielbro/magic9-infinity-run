@@ -157,3 +157,4 @@ input[type=radio],input[type=checkbox]{width:22px;height:22px;margin:0;accent-co
 }
 @media(max-width:480px){.two{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.sub{margin:40px 0 20px;font-size:1.25rem}
