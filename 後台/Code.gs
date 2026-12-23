@@ -1,6 +1,7 @@
 /**
  * 6K 公益路跑報名後台（Google Sheet ＋ Apps Script）
  * 安裝步驟見「後台安裝說明.md」。第一次請先執行 setup()。
+ * @OnlyCurrentDoc 只要求存取這一份試算表
  */
 const SHEET = '報名資料';
 const SETTINGS = '設定';
