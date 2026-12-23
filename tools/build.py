@@ -67,7 +67,7 @@ gifts=[('t-shirt','活動 T 恤','--sky'),('identification-badge','號碼布','-
 flow=[('07:00','報到、寄物'),('07:40','開場、暖身'),('08:00','6K 起跑'),('09:30','完賽、領取完賽禮'),('10:00','公益成果分享、合影')]
 
 index=f'''<main id="main">
-<div class="hero"><picture><source media="(max-width:820px)" srcset="assets/hero-mobile.webp" width="705" height="1213"><img src="assets/hero.webp" width="1536" height="866" fetchpriority="high" alt="6K 公益路跑主視覺：媽媽牽著孩子一起向前跑，活動時間 2 月 20 日"></picture></div>
+<div class="hero"><picture><source media="(max-width:820px)" srcset="assets/hero-mobile.webp" width="1086" height="1448"><img src="assets/hero.webp" width="1672" height="941" fetchpriority="high" alt="6K 公益路跑主視覺：媽媽牽著孩子一起向前跑，活動時間 2 月 20 日"></picture></div>
 <div class="wrap intro">
 <div>
 <h1><span>讓愛無限・</span><span>讓夢飛行</span><br><span>6K 公益路跑</span></h1>

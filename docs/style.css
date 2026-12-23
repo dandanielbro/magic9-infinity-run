@@ -33,8 +33,8 @@ ul,ol{list-style:none}
 .top nav{display:flex;gap:24px}
 .top nav a{text-decoration:none;font-weight:500;padding:10px 0}
 
-.hero{background:linear-gradient(90deg,#BDE9EC,#F9D3E8)}
-.hero img{width:100%;max-width:1536px;margin:auto}
+.hero{background:linear-gradient(90deg,#FBCDE6,#BFE3FA)}
+.hero img{width:100%;max-width:1672px;margin:auto}
 
 .intro{display:grid;grid-template-columns:1fr 340px;gap:56px;padding-block:56px 64px;align-items:start}
 .intro h1{font:900 2.5rem/1.35 var(--serif)}
