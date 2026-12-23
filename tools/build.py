@@ -57,7 +57,7 @@ def acc(items): return ''.join(f'<details><summary>{a}</summary><div>{b}</div></
 def ul(*x): return '<ul>'+''.join(f'<li>{a}</li>' for a in x)+'</ul>'
 
 TABS=[('pack','活動懶人包'),('why','公益初衷'),('guide','活動簡章'),('flow','當日流程'),('gift','紀念品'),('route','活動路線'),('rules','活動規範'),('contact','聯絡我們')]
-spec=[('活動名稱','69∞ 讓愛無限・讓夢飛行 6K 公益路跑'),('活動日期','2027/2/20（星期六）<span class="tbd">年份待確認</span>'),
+spec=[('活動名稱','69∞ 讓愛無限・讓夢飛行 6K 公益路跑'),('活動日期','2027/2/20（星期六）'),
  ('參加對象','親子家庭、一般民眾、企業團隊'),('活動形式',f'非競速，陪伴式完賽{T}'),
  ('活動地點',f'待公布{T}'),('起跑時間',f'08:30 前分批起跑{T}'),('限制時間',f'預計 10:30 前完賽{T}'),
  ('開放名額','550 人，額滿為止'),('報名費用',f'待公布{T}'),
@@ -74,7 +74,7 @@ index=f'''<main id="main">
 <div>
 <h1><span>讓愛無限・</span><span>讓夢飛行</span><br><span>6K 公益路跑</span></h1>
 <ul class="facts">
-<li>{i('calendar-blank')}<span>2027-02-20（星期六）<span class="tbd">年份待確認</span></span></li>
+<li>{i('calendar-blank')}<span>2027-02-20（星期六）</span></li>
 <li>{i('flag')}<span>6K</span></li>
 <li>{i('map-pin')}<span>活動地點待公布{T}</span></li>
 </ul>
