@@ -52,7 +52,7 @@ let pass=0;const step=async(n,f)=>{await f();pass++;console.log('✓ '+n)};
     await step('後台取消一筆：名額釋出，按鈕恢復',async()=>{b.sheets['報名資料'].getRange(3,3).setValue('取消');await t.go('');await t.ready();A(await t.ev(`document.querySelector('aside [data-register]').hasAttribute('href')`))});
     }
     if(PART==='layout'){
-    await step('三個頁面在 320／375／768／1280 寬度都沒有橫向溢出或破圖',async()=>{for(const w of [320,375,768,1280]){const x=await tab(w,800);for(const p of ['','register.html','lookup.html']){await x.go(p);await x.until(`document.readyState==='complete'`);A(await x.ev('document.documentElement.scrollWidth<=innerWidth'),w+' '+p);A(await x.ev('[...document.images].every(i=>i.naturalWidth>0)'))}}});
+    await step('三個頁面在 320／375／768／1280 寬度都沒有橫向溢出或破圖',async()=>{for(const w of [320,375,768,1280]){const x=await tab(w,800);for(const p of ['','register.html','lookup.html']){await x.go(p);await x.until(`document.readyState==='complete'`);A(await x.ev('document.documentElement.scrollWidth<=innerWidth'),w+' '+p);await x.ev(`document.querySelectorAll('img[loading=lazy]').forEach(i=>i.loading='eager')`);await x.until(`[...document.images].every(i=>i.complete)`);A(await x.ev('[...document.images].every(i=>i.naturalWidth>0)'),w+' '+p)}}});
     await step('站內連結與錨點都存在',async()=>{for(const p of ['index.html','register.html','lookup.html']){await t.go(p);const bad=await t.ev(`(async()=>{const o=[];for(const a of document.querySelectorAll('a[href]')){const u=new URL(a.href);if(u.origin!==location.origin)continue;const r=await fetch(u.pathname);const h=await r.text();if(!r.ok||(u.hash&&!h.includes('id="'+u.hash.slice(1)+'"')))o.push(a.href)}return o})()`);A.deepEqual(bad,[])}});
     }
     if(PART==='demo')

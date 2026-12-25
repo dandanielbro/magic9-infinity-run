@@ -42,7 +42,7 @@ def page(fn,title,desc,body,dock=False):
 <nav aria-label="主選單"><a href="index.html#guide">活動簡章</a><a href="index.html#contact">聯絡我們</a><a href="lookup.html">報名查詢</a></nav>
 </div></header>
 {body}
-<footer><div class="wrap"><p>{NAME}<br>主辦單位：（待公布）</p><p><a href="register.html#privacy">個人資料使用說明</a></p></div></footer>
+<footer><div class="wrap"><p>{NAME}<br>主辦單位：魔法師9公益路跑籌備團隊<br>公益夥伴：社團法人中華信願榮景協會－夢飛行計畫</p><p><a href="register.html#privacy">個人資料使用說明</a></p></div></footer>
 {'<div class="dock"><a class="btn" href="register.html" data-register><b>我要報名</b></a></div>' if dock else ''}
 <script src="config.js"></script>
 <script src="app.js"></script>
@@ -56,16 +56,19 @@ def sec(id,h,body,cls=''):
 def acc(items): return ''.join(f'<details><summary>{a}</summary><div>{b}</div></details>' for a,b in items)
 def ul(*x): return '<ul>'+''.join(f'<li>{a}</li>' for a in x)+'</ul>'
 
-TABS=[('pack','活動懶人包'),('why','公益初衷'),('guide','活動簡章'),('flow','當日流程'),('gift','紀念品'),('route','活動路線'),('rules','活動規範'),('contact','聯絡我們')]
+TABS=[('pack','活動懶人包'),('why','公益初衷'),('about','關於夢飛行'),('guide','活動簡章'),('flow','當日流程'),('gift','紀念品'),('route','活動路線'),('rules','活動規範'),('contact','聯絡我們')]
 spec=[('活動名稱','69∞ 讓愛無限・讓夢飛行 6K 公益路跑'),('活動日期','2027/2/20（星期六）'),
- ('參加對象','親子家庭、一般民眾、企業團隊'),('活動形式',f'非競速，陪伴式完賽{T}'),
- ('活動地點',f'待公布{T}'),('起跑時間',f'08:30 前分批起跑{T}'),('限制時間',f'預計 10:30 前完賽{T}'),
- ('開放名額','550 人，額滿為止'),('報名費用',f'待公布{T}'),
+ ('活動地點','臺北市大佳河濱公園'),('參加對象','親子家庭、一般民眾、企業團隊'),
+ ('活動形式','單一 6K 折返，非競速、陪伴式完賽，可跑可走'),
+ ('起跑時間','08:00 分批起跑'),('限制時間','10:30 前完賽'),
+ ('開放名額','跑者 500 人＋志工 50 人，共 550 人，額滿為止'),('報名費用','每人新臺幣 1,200 元'),
+ ('主辦單位','魔法師9公益路跑籌備團隊'),
+ ('公益夥伴','社團法人中華信願榮景協會－夢飛行計畫'),
  ('報名資格',f'未滿 18 歲需監護人同意並有人陪同{T}'),
  ('報名截止',f'待公布，額滿會提前截止{T}'),
  ('參加禮',f'號碼布、紀念 T 恤{T}'),('完賽禮',f'完賽證明{T}')]
 gifts=[('t-shirt','紀念 T 恤','--sky'),('identification-badge','號碼布','--violet'),('seal-check','完賽證明','--orange'),('drop','補給品','--pink')]
-flow=[('07:00','報到、物資領取、公益展示'),('08:00','開幕、公益理念介紹、暖身'),('08:20','安全宣導、分批起跑'),('08:30','6K 路跑、補給及沿線引導'),('10:30','完賽紀念、夢想留言牆'),('11:00','公益分享、感謝合作夥伴、閉幕')]
+flow=[('06:00','報到、物資領取、公益展示'),('07:00','開幕、公益理念介紹、暖身、安全宣導'),('08:00','6K 折返路跑、沿線補給與引導'),('09:30','完賽分享、夢想留言牆'),('10:30','公益倡議、感謝夥伴、閉幕')]
 feat=[('夢想留言牆','寫下你的夢想，或留給孩子一句祝福。','--pink'),('親子同行','家長和孩子一起完成，依體力調整步行速度。','--violet'),('公益交流區','認識合作單位的服務，以及支持的方式。','--orange')]
 
 index=f'''<main id="main">
@@ -76,7 +79,7 @@ index=f'''<main id="main">
 <ul class="facts">
 <li>{i('calendar-blank')}<span>2027-02-20（星期六）</span></li>
 <li>{i('flag')}<span>6K</span></li>
-<li>{i('map-pin')}<span>活動地點待公布{T}</span></li>
+<li>{i('map-pin')}<span>臺北市大佳河濱公園</span></li>
 </ul>
 <button class="share" type="button" data-share>{i('share-network')}<span>分享活動</span></button>
 <div class="quota" data-quota hidden>
@@ -95,17 +98,50 @@ index=f'''<main id="main">
 index+=sec('pack','活動懶人包','<table class="spec"><caption><i>6K</i>公益路跑</caption><tbody>'+''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a,b in spec)+'</tbody></table>')
 index+=sec('why','公益初衷',f'''<p class="lead">我們不只是為孩子的夢想而跑，更是陪伴孩子一起創造夢想。邀請家庭、社區與企業一起參加，把運動變成支持孩子探索夢想的行動。</p>
 <ul class="pillars">
-<li style="--c:var(--pink)"><h3>公益支持</h3><p>串聯兒少公益資源。受助單位與捐助方式待公布{T}</p></li>
+<li style="--c:var(--pink)"><h3>支持夢飛行</h3><p>陪伴身心障礙與中低收入家庭的孩子，讓他們勇敢追尋夢想。</p></li>
 <li style="--c:var(--violet)"><h3>健康路跑</h3><p>親子與一般民眾一起運動，重視安全與參與，不比速度。</p></li>
 <li style="--c:var(--orange)"><h3>愛心共好</h3><p>志工、企業與社區一起出力，讓公益延續下去。</p></li>
 </ul>''','sky')
+index+=sec('about','關於夢飛行',f'''<p class="lead">這場 6K 公益路跑，我們一起支持的是「夢飛行」。</p>
+<p>夢飛行由<b>社團法人中華信願榮景協會</b>與台北 IN 義工團共同推動，陪伴身心障礙與中低收入家庭的孩子和家長，跨出生活中不曾想像的一步。他們相信一件事：</p>
+<blockquote class="say">我們的工作不是「圓夢」，<br>而是讓孩子「敢夢」。<cite>— 夢飛行計畫</cite></blockquote>
+<p>從台灣到日本大阪，再到尼泊爾偏鄉與孩子「牽小手、一起走」，夢飛行用一次次真實的陪伴，讓孩子相信自己值得擁有夢想。下面是他們在尼泊爾的身影。</p>
+<div class="film"><video controls preload="none" playsinline poster="assets/dreamflight-poster.webp"><source src="assets/dreamflight.mp4" type="video/mp4">你的瀏覽器不支援影片播放。</video></div>
+<ul class="gallery">
+<li><img src="assets/gallery/g1.webp" width="1100" height="813" loading="lazy" alt="夢飛行團隊在機場合影，手持「牽小手一起走」布條"></li>
+<li><img src="assets/gallery/g2.webp" width="1100" height="819" loading="lazy" alt="志工把物資遞給尼泊爾孩子"></li>
+<li><img src="assets/gallery/g3.webp" width="1100" height="804" loading="lazy" alt="志工和孩子們在教室裡開心互動"></li>
+<li><img src="assets/gallery/g4.webp" width="1100" height="619" loading="lazy" alt="女孩收到一盒畫具，身旁孩子一起看"></li>
+<li><img src="assets/gallery/g5.webp" width="1100" height="619" loading="lazy" alt="一群尼泊爾女學生開心比出勝利手勢"></li>
+<li><img src="assets/gallery/g6.webp" width="1100" height="619" loading="lazy" alt="志工與孩子相擁道別"></li>
+</ul>
+<h3 class="sub">愛 × 力量 × 勇敢</h3>
+<ul class="pillars">
+<li style="--c:var(--pink)"><h3>愛</h3><p>讓愛被看見，讓夢想被支持。用關懷、陪伴與行動，讓每個生命感受到被理解與尊重。</p></li>
+<li style="--c:var(--violet)"><h3>力量</h3><p>匯聚彼此的力量，把心中的愛化為行動，從一個人到一群人，共同創造改變。</p></li>
+<li style="--c:var(--orange)"><h3>勇敢</h3><p>跨越生命的限制，陪孩子與家庭勇敢追夢，也讓每位參與者重新連結自己的夢想。</p></li>
+</ul>
+<h3 class="sub">69∞ 的意思</h3>
+<ul class="meaning">
+<li><b>6</b><span><b>勇敢出發</b>：六公里，象徵每個人勇敢出發的起點。</span></li>
+<li><b>9</b><span><b>共同創造</b>：魔法師 9，象徵一群人一起創造可能。</span></li>
+<li><b>∞</b><span><b>無限延續</b>：愛與夢想，不因活動結束而停止。</span></li>
+</ul>
+<h3 class="sub">你可以怎麼支持</h3>
+<p>捐款不是參加的必要條件。你可以用自己的方式，讓愛繼續飛行：</p>
+<ul class="pillars four">
+<li style="--c:var(--pink)"><h3>金錢</h3><p>透過正式管道提供公益捐款。</p></li>
+<li style="--c:var(--violet)"><h3>時間</h3><p>了解並參與志工服務。</p></li>
+<li style="--c:var(--orange)"><h3>能力與資源</h3><p>提供專業、企業資源與合作機會。</p></li>
+<li style="--c:var(--sky)"><h3>影響力</h3><p>分享理念，讓更多人認識夢飛行。</p></li>
+</ul>''','sky')
 index+=sec('guide','活動簡章',acc([
  ('報名方式',ul('線上填寫報名表，一人填一份。','送出後會取得報名編號，並收到通知信。','主辦單位確認後，報名狀態會改為「已確認」。','名額 550 人，額滿後系統會自動停止報名。')),
- ('報名費用與繳費',f'<p>費用、繳費方式與期限待公布。{T}</p>'),
- ('報到方式',f'<p>報到時間、地點與應備證件待公布。{T}</p>'),
+ ('報名費用與繳費',f'<p>報名費每人新臺幣 1,200 元。繳費方式與期限待公布。{T}</p>'),
+ ('報到方式',f'<p>活動地點：臺北市大佳河濱公園，06:00 開始報到。詳細報到位置與應備證件待公布。{T}</p>'),
  ('退費與轉讓',f'<p>退費期限、手續費與名額轉讓規則待公布。{T}</p>'),
  ('天候與延期',f'<p>遇颱風、豪雨等狀況的停辦或延期方式待公布。{T}</p>')]))
-index+=sec('flow',f'當日流程<br><span class="tbd" style="margin:0">時間待確認</span>','<ol class="time">'+''.join(f'<li><time>{a}</time><span>{b}</span></li>' for a,b in flow)+f'</ol><h3 class="sub">特色活動{T}</h3><ul class="pillars">'+''.join(f'<li style="--c:var({c})"><h3>{a}</h3><p>{b}</p></li>' for a,b,c in feat)+'</ul>')
+index+=sec('flow','當日流程','<ol class="time">'+''.join(f'<li><time>{a}</time><span>{b}</span></li>' for a,b in flow)+f'</ol><h3 class="sub">特色活動{T}</h3><ul class="pillars">'+''.join(f'<li style="--c:var({c})"><h3>{a}</h3><p>{b}</p></li>' for a,b,c in feat)+'</ul>')
 index+=sec('gift','紀念品',f'<p class="lead">品項與樣式以主辦單位最後公布為準。{T}</p><ul class="gifts">'+''.join(f'<li style="--c:var({c})"><div>{i(n)}</div>{t}</li>' for n,t,c in gifts)+'</ul>')
 index+=sec('route','活動路線',f'''<div class="slot">{i('map-trifold')}<p>6K 路線圖預留位置</p></div>
 <ul class="way"><li>{i('train-simple')}<span>大眾運輸：待公布{T}</span></li><li>{i('car')}<span>開車與停車：待公布{T}</span></li></ul>''')
@@ -116,8 +152,9 @@ index+=sec('rules',f'活動規範<br><span class="tbd" style="margin:0">草稿�
  ('活動保險','<p>保險內容、保額與理賠範圍待公布。</p>'),
  ('攝影與肖像','<p>活動現場會有攝影。照片用途與不願入鏡的處理方式待公布。</p>')]))
 index+=sec('contact','聯絡我們',f'''<ul class="facts" style="margin:0">
-<li>{i('users-three')}<span>主辦單位：待公布{T}</span></li>
-<li>{i('phone')}<span>電話：待公布{T}</span></li>
+<li>{i('users-three')}<span>主辦單位：魔法師9公益路跑籌備團隊</span></li>
+<li>{i('hand-heart')}<span>公益夥伴：社團法人中華信願榮景協會－夢飛行計畫</span></li>
+<li>{i('phone')}<span>聯絡電話：待公布{T}</span></li>
 <li>{i('envelope-simple')}<span>Email：待公布{T}</span></li></ul>''')+'</main>'
 page('index.html',f'{NAME}｜2027/2/20','2027 年 2 月 20 日 6K 公益路跑，名額 550 人。查看活動簡章、路線、紀念品與線上報名。',index,True)
 
