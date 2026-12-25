@@ -53,8 +53,11 @@ def page(fn,title,desc,body,dock=False):
 '''
     open(os.path.join(OUT,fn),'w').write(html)
 
+KICK={'pack':'About the run','why':'Our why','about':'Dream flight','guide':'Guide','flow':'Schedule','gift':'Goodies','route':'Route','rules':'Rules','contact':'Contact'}
 def sec(id,h,body,cls=''):
-    return f'<section id="{id}"{f" class={cls}" if cls else ""}><div class="wrap sec"><h2 class="reveal">{h}</h2><div class="reveal">{body}</div></div></section>\n'
+    k=KICK.get(id,'')
+    kick=f'<span class="kick">{k}</span>' if k else ''
+    return f'<section id="{id}"{f" class={cls}" if cls else ""}><div class="wrap sec"><div class="head reveal">{kick}<h2>{h}</h2></div><div class="reveal">{body}</div></div></section>\n'
 def acc(items): return ''.join(f'<details><summary>{a}</summary><div>{b}</div></details>' for a,b in items)
 def ul(*x): return '<ul>'+''.join(f'<li>{a}</li>' for a in x)+'</ul>'
 
