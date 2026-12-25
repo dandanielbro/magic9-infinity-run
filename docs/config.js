@@ -8,6 +8,6 @@ window.RUN_CONFIG = {
   EVENT_DATE: "2027-02-20",
 
   // 示範模式用的假數字；接上後台後改以 Google Sheet「設定」分頁為準
-  DEMO_CAPACITY: 550,
+  DEMO_CAPACITY: 500,
   DEMO_COUNT: 128
 };
