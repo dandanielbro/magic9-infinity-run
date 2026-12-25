@@ -14,6 +14,7 @@ def page(fn,title,desc,body,dock=False):
     html=f'''<!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
+<script>document.documentElement.className='js'</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
@@ -46,13 +47,14 @@ def page(fn,title,desc,body,dock=False):
 {'<div class="dock"><a class="btn" href="register.html" data-register><b>我要報名</b></a></div>' if dock else ''}
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="anim.js" defer></script>
 </body>
 </html>
 '''
     open(os.path.join(OUT,fn),'w').write(html)
 
 def sec(id,h,body,cls=''):
-    return f'<section id="{id}"{f" class={cls}" if cls else ""}><div class="wrap sec"><h2>{h}</h2><div>{body}</div></div></section>\n'
+    return f'<section id="{id}"{f" class={cls}" if cls else ""}><div class="wrap sec"><h2 class="reveal">{h}</h2><div class="reveal">{body}</div></div></section>\n'
 def acc(items): return ''.join(f'<details><summary>{a}</summary><div>{b}</div></details>' for a,b in items)
 def ul(*x): return '<ul>'+''.join(f'<li>{a}</li>' for a in x)+'</ul>'
 
@@ -97,7 +99,7 @@ index=f'''<main id="main">
 '''
 index+=sec('pack','活動懶人包','<table class="spec"><caption><i>6K</i>公益路跑</caption><tbody>'+''.join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a,b in spec)+'</tbody></table>')
 index+=sec('why','公益初衷',f'''<p class="lead">我們不只是為孩子的夢想而跑，更是陪伴孩子一起創造夢想。邀請家庭、社區與企業一起參加，把運動變成支持孩子探索夢想的行動。</p>
-<ul class="pillars">
+<ul class="pillars stagger">
 <li style="--c:var(--pink)"><h3>支持夢飛行</h3><p>陪伴身心障礙與中低收入家庭的孩子，讓他們勇敢追尋夢想。</p></li>
 <li style="--c:var(--violet)"><h3>健康路跑</h3><p>親子與一般民眾一起運動，重視安全與參與，不比速度。</p></li>
 <li style="--c:var(--orange)"><h3>愛心共好</h3><p>志工、企業與社區一起出力，讓公益延續下去。</p></li>
@@ -107,7 +109,7 @@ index+=sec('about','關於夢飛行',f'''<p class="lead">這場 6K 公益路跑�
 <blockquote class="say">我們的工作不是「圓夢」，<br>而是讓孩子「敢夢」。<cite>— 夢飛行計畫</cite></blockquote>
 <p>從台灣到日本大阪，再到尼泊爾偏鄉與孩子「牽小手、一起走」，夢飛行用一次次真實的陪伴，讓孩子相信自己值得擁有夢想。下面是他們在尼泊爾的身影。</p>
 <div class="film"><video controls preload="none" playsinline poster="assets/dreamflight-poster.webp"><source src="assets/dreamflight.mp4" type="video/mp4">你的瀏覽器不支援影片播放。</video></div>
-<ul class="gallery">
+<ul class="gallery stagger">
 <li><img src="assets/gallery/g1.webp" width="1100" height="813" loading="lazy" alt="夢飛行團隊在機場合影，手持「牽小手一起走」布條"></li>
 <li><img src="assets/gallery/g2.webp" width="1100" height="819" loading="lazy" alt="志工把物資遞給尼泊爾孩子"></li>
 <li><img src="assets/gallery/g3.webp" width="1100" height="804" loading="lazy" alt="志工和孩子們在教室裡開心互動"></li>
@@ -116,20 +118,20 @@ index+=sec('about','關於夢飛行',f'''<p class="lead">這場 6K 公益路跑�
 <li><img src="assets/gallery/g6.webp" width="1100" height="619" loading="lazy" alt="志工與孩子相擁道別"></li>
 </ul>
 <h3 class="sub">愛 × 力量 × 勇敢</h3>
-<ul class="pillars">
+<ul class="pillars stagger">
 <li style="--c:var(--pink)"><h3>愛</h3><p>讓愛被看見，讓夢想被支持。用關懷、陪伴與行動，讓每個生命感受到被理解與尊重。</p></li>
 <li style="--c:var(--violet)"><h3>力量</h3><p>匯聚彼此的力量，把心中的愛化為行動，從一個人到一群人，共同創造改變。</p></li>
 <li style="--c:var(--orange)"><h3>勇敢</h3><p>跨越生命的限制，陪孩子與家庭勇敢追夢，也讓每位參與者重新連結自己的夢想。</p></li>
 </ul>
 <h3 class="sub">69∞ 的意思</h3>
-<ul class="meaning">
+<ul class="meaning stagger">
 <li><b>6</b><span><b>勇敢出發</b>：六公里，象徵每個人勇敢出發的起點。</span></li>
 <li><b>9</b><span><b>共同創造</b>：魔法師 9，象徵一群人一起創造可能。</span></li>
 <li><b>∞</b><span><b>無限延續</b>：愛與夢想，不因活動結束而停止。</span></li>
 </ul>
 <h3 class="sub">你可以怎麼支持</h3>
 <p>捐款不是參加的必要條件。你可以用自己的方式，讓愛繼續飛行：</p>
-<ul class="pillars four">
+<ul class="pillars four stagger">
 <li style="--c:var(--pink)"><h3>金錢</h3><p>透過正式管道提供公益捐款。</p></li>
 <li style="--c:var(--violet)"><h3>時間</h3><p>了解並參與志工服務。</p></li>
 <li style="--c:var(--orange)"><h3>能力與資源</h3><p>提供專業、企業資源與合作機會。</p></li>
@@ -141,8 +143,8 @@ index+=sec('guide','活動簡章',acc([
  ('報到方式',f'<p>活動地點：臺北市大佳河濱公園，06:00 開始報到。詳細報到位置與應備證件待公布。{T}</p>'),
  ('退費與轉讓',f'<p>退費期限、手續費與名額轉讓規則待公布。{T}</p>'),
  ('天候與延期',f'<p>遇颱風、豪雨等狀況的停辦或延期方式待公布。{T}</p>')]))
-index+=sec('flow','當日流程','<ol class="time">'+''.join(f'<li><time>{a}</time><span>{b}</span></li>' for a,b in flow)+f'</ol><h3 class="sub">特色活動{T}</h3><ul class="pillars">'+''.join(f'<li style="--c:var({c})"><h3>{a}</h3><p>{b}</p></li>' for a,b,c in feat)+'</ul>')
-index+=sec('gift','紀念品',f'<p class="lead">品項與樣式以主辦單位最後公布為準。{T}</p><ul class="gifts">'+''.join(f'<li style="--c:var({c})"><div>{i(n)}</div>{t}</li>' for n,t,c in gifts)+'</ul>')
+index+=sec('flow','當日流程','<ol class="time stagger">'+''.join(f'<li><time>{a}</time><span>{b}</span></li>' for a,b in flow)+f'</ol><h3 class="sub">特色活動{T}</h3><ul class="pillars stagger">'+''.join(f'<li style="--c:var({c})"><h3>{a}</h3><p>{b}</p></li>' for a,b,c in feat)+'</ul>')
+index+=sec('gift','紀念品',f'<p class="lead">品項與樣式以主辦單位最後公布為準。{T}</p><ul class="gifts stagger">'+''.join(f'<li style="--c:var({c})"><div>{i(n)}</div>{t}</li>' for n,t,c in gifts)+'</ul>')
 index+=sec('route','活動路線',f'''<div class="slot">{i('map-trifold')}<p>6K 路線圖預留位置</p></div>
 <ul class="way"><li>{i('train-simple')}<span>大眾運輸：待公布{T}</span></li><li>{i('car')}<span>開車與停車：待公布{T}</span></li></ul>''')
 index+=sec('rules',f'活動規範<br><span class="tbd" style="margin:0">草稿待確認</span>',acc([
