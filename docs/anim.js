@@ -22,3 +22,34 @@
   window.addEventListener('resize',onScroll,{passive:true});
   check();                                                // 先處理載入時已在畫面內的元素
 })();
+
+// 封面輪播：淡入切換，滑鼠移上／聚焦時暫停，分頁隱藏時停住；尊重 reduce-motion。
+(function(){
+  var hero=document.querySelector('[data-hero]'); if(!hero)return;
+  var slides=[].slice.call(hero.querySelectorAll('.slide'));
+  var dots=hero.querySelector('.dots');
+  if(slides.length<2){ if(dots)dots.remove(); return; }   // 只有一張就不輪播
+  var idx=0, timer=null;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var btns=slides.map(function(s,n){
+    var b=document.createElement('button');
+    b.type='button';
+    b.setAttribute('aria-label','第 '+(n+1)+' 張封面');
+    if(n===0)b.setAttribute('aria-current','true');
+    b.addEventListener('click',function(){go(n);restart();});
+    dots.appendChild(b);
+    return b;
+  });
+  function go(n){
+    slides[idx].removeAttribute('data-active'); btns[idx].removeAttribute('aria-current');
+    idx=(n+slides.length)%slides.length;
+    slides[idx].setAttribute('data-active',''); btns[idx].setAttribute('aria-current','true');
+  }
+  function start(){ if(reduce||timer)return; timer=setInterval(function(){go(idx+1);},5000); }
+  function stop(){ clearInterval(timer); timer=null; }
+  function restart(){ stop(); start(); }
+  hero.addEventListener('mouseenter',stop); hero.addEventListener('mouseleave',start);
+  hero.addEventListener('focusin',stop);    hero.addEventListener('focusout',start);
+  document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
+  start();
+})();

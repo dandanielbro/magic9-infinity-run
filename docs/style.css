@@ -255,3 +255,42 @@ details[open] summary{color:var(--magenta)}
   .time span{padding-left:22px}
 }
 @media(prefers-reduced-motion:reduce){.pillars li:hover,.btn:hover,.gallery li:hover img{transform:none}}
+
+/* ============ 回主頁按鈕、懸浮鈕、封面輪播、故事專區 ============ */
+/* 頁首：回主頁按鈕靠左，主選單靠右 */
+.top nav{margin-left:auto}
+.home{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:#fff;transition:background .15s,transform .15s}
+.home:hover{background:var(--wash);transform:translateX(-2px)}
+.home .i{width:1.1em;height:1.1em}
+
+/* 懸浮按鈕（IG、手機回主頁） */
+.fabs{position:fixed;right:14px;bottom:20px;z-index:40;display:flex;flex-direction:column;gap:12px}
+.fab{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:var(--shadow);text-decoration:none;transition:transform .18s,box-shadow .18s}
+.fab:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.fab .i{width:26px;height:26px}
+.fab.ig{background:linear-gradient(45deg,#F9A826,#F0397E 45%,#A736B4 70%,#4E57D4)}
+.fab.home-fab{background:#fff;color:var(--ink);border:1px solid var(--line);display:none}
+@media(max-width:820px){
+  .home{display:none}
+  .fab.home-fab{display:grid}
+  .has-dock .fabs{bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+
+/* 封面輪播 */
+.hero{position:relative;overflow:hidden;aspect-ratio:1672/941}
+.hero .slides{position:absolute;inset:0}
+.hero .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.hero .slide[data-active]{opacity:1}
+.hero .slide img,.hero .slide picture{width:100%;height:100%;object-fit:cover;display:block;max-width:none;margin:0;animation:none}
+.hero .dots{position:absolute;left:0;right:0;bottom:14px;z-index:2;display:flex;gap:8px;justify-content:center}
+.hero .dots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#ffffffb3;box-shadow:0 1px 3px #0003;cursor:pointer;transition:width .25s,background .25s}
+.hero .dots button[aria-current]{width:24px;background:#fff}
+@media(max-width:820px){.hero{aspect-ratio:1086/1448}}
+
+/* 故事專區：示範標記、小型占位、圖說、備註 */
+.mock{border-style:dashed;border-color:#C9BBF5;background:#EDE7FF;color:#5B3DB3}
+.slot.mini{min-height:0;margin-top:14px;padding:18px}
+.slot.mini .i{width:30px;height:30px}
+.slot.mini p{font-size:.8rem;margin:0}
+.cap{margin-top:18px;color:var(--purple);font-weight:500;font-size:.95rem}
+.note{margin-top:14px;color:#6b6b74;font-size:.9rem;font-style:italic}
