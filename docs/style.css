@@ -310,3 +310,9 @@ details[open] summary{color:var(--magenta)}
 /* 橫向容器內改用淡入（不做垂直位移，避免容器出現垂直捲軸）；hover 浮起保留 */
 #about .pillars.stagger>*,#about .gallery.stagger>*{transform:none}
 #about .pillars li:hover{transform:translateY(-5px)}
+
+/* 回到最上面懸浮鈕：往下滑才出現 */
+.fab.top{background:#fff;color:var(--ink);border:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,visibility .2s,transform .2s,box-shadow .18s;cursor:pointer}
+.fab.top.show{opacity:1;visibility:visible;transform:none}
+.fab.top .i{transform:rotate(90deg)}
+.fab.top:hover{transform:translateY(-3px)}

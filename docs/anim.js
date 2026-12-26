@@ -53,3 +53,12 @@
   document.addEventListener('visibilitychange',function(){document.hidden?stop():start();});
   start();
 })();
+
+// 回到最上面：往下滑超過一段距離才顯示，點了平滑捲回頂端。
+(function(){
+  var btn=document.querySelector('[data-top]'); if(!btn)return;
+  function upd(){ if(window.scrollY>500)btn.classList.add('show'); else btn.classList.remove('show'); }
+  btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  window.addEventListener('scroll',upd,{passive:true});
+  upd();
+})();

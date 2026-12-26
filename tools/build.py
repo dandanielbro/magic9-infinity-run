@@ -48,7 +48,7 @@ def page(fn,title,desc,body,dock=False):
 {body}
 <footer><div class="wrap"><p>{NAME}<br>主辦單位：魔法師9公益路跑籌備團隊<br>公益夥伴：社團法人中華信願榮景協會－夢飛行計畫</p><p><a href="register.html#privacy">個人資料使用說明</a></p></div></footer>
 {'<div class="dock"><a class="btn" href="register.html" data-register><b>我要報名</b></a></div>' if dock else ''}
-<div class="fabs">{'<a class="fab home-fab" href="index.html" aria-label="回主頁">'+i('arrow-left')+'</a>' if fn!='index.html' else ''}<a class="fab ig" href="{IG}" target="_blank" rel="noopener noreferrer" aria-label="追蹤我們的 Instagram">{i('instagram-logo')}</a></div>
+<div class="fabs">{'<a class="fab home-fab" href="index.html" aria-label="回主頁">'+i('arrow-left')+'</a>' if fn!='index.html' else ''}<a class="fab ig" href="{IG}" target="_blank" rel="noopener noreferrer" aria-label="追蹤我們的 Instagram">{i('instagram-logo')}</a><button class="fab top" type="button" data-top aria-label="回到最上面">{i('arrow-left')}</button></div>
 <script src="config.js"></script>
 <script src="app.js"></script>
 <script src="anim.js" defer></script>
