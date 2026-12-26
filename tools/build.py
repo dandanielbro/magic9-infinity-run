@@ -143,8 +143,8 @@ index+=sec('about','關於夢飛行',f'''<p class="lead">這場 6K 公益路跑�
 <h3 class="sub">夢飛行的足跡</h3>
 <p>從台灣出發，夢飛行帶著孩子與家庭，走向更遠的世界。</p>
 <ul class="pillars stagger">
-<li style="--c:var(--violet)"><h3>日本・大阪</h3><p>帶孩子完成第一次出國飛行，走進從沒想像過的風景。{M}</p><div class="slot mini">{i('map-pin')}<p>大阪活動照片／影片（待補）</p></div></li>
-<li style="--c:var(--orange)"><h3>尼泊爾</h3><p>到偏鄉與孩子「牽小手、一起走」，把物資與陪伴帶到更遠的地方。</p></li>
+<li style="--c:var(--violet)"><h3>尼泊爾</h3><p>到偏鄉與孩子「牽小手、一起走」，把物資與陪伴帶到更遠的地方。</p></li>
+<li style="--c:var(--orange)"><h3>日本・大阪</h3><p>帶孩子完成第一次出國飛行，走進從沒想像過的風景。{M}</p><div class="slot mini">{i('map-pin')}<p>大阪活動照片／影片（待補）</p></div></li>
 <li style="--c:var(--pink)"><h3>香港</h3><p>跨出海外，讓更多孩子與家庭一起經歷被世界擁抱的時刻。{M}</p><div class="slot mini">{i('map-pin')}<p>香港活動照片／影片（待補）</p></div></li>
 </ul>
 <p class="cap">尼泊爾現場：牽小手，一起走。</p>
