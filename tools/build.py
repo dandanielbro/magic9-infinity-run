@@ -98,8 +98,7 @@ index=f'''<main id="main">
 </ul>
 <button class="share" type="button" data-share>{i('share-network')}<span>分享活動</span></button>
 <div class="quota" data-quota hidden>
-<p><span>已報名 <b data-count></b> / <span data-capacity></span> 人<span class="tbd" data-demo-only hidden>示範數字</span></span><span data-left></span></p>
-<progress aria-label="報名進度"></progress>
+<p><span>已報名 <b data-count></b> 人<span class="tbd" data-demo-only hidden>示範數字</span></span><span data-left></span></p>
 </div>
 </div>
 <aside>

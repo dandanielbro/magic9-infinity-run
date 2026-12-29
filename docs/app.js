@@ -41,12 +41,9 @@
       const en = $("small", a); if (en) en.textContent = blocked[1];
     });
     const q = $("[data-quota]");
-    if (q && s.capacity) {
-      const n = Math.min(s.count, s.capacity);
-      $("[data-count]", q).textContent = n;
-      $("[data-capacity]", q).textContent = s.capacity;
-      $("[data-left]", q).textContent = s.state === "full" ? "名額已滿" : "剩餘 " + (s.capacity - n) + " 名";
-      const bar = $("progress", q); bar.max = s.capacity; bar.value = n;
+    if (q && typeof s.count === "number") {
+      $("[data-count]", q).textContent = s.count;
+      $("[data-left]", q).textContent = s.state === "full" ? "名額已滿" : "";
       q.hidden = false;
     }
     const form = $("#register-form");
