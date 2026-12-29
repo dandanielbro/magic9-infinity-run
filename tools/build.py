@@ -70,10 +70,10 @@ spec=[('活動名稱','69∞ 讓愛無限・讓夢飛行 6K 公益路跑'),('活
  ('活動地點','臺北市大佳河濱公園'),('參加對象','親子家庭、一般民眾、企業團隊'),
  ('活動形式','單一 6K 折返，非競速、陪伴式完賽，可跑可走'),
  ('起跑時間','08:00 分批起跑'),('限制時間','10:30 前完賽'),
- ('開放名額','500 人，額滿為止'),('報名費用','每人新臺幣 1,200 元'),
+ ('開放名額','額滿為止'),('報名費用','每人新臺幣 1,200 元'),
  ('主辦單位','魔法師9公益路跑籌備團隊'),
  ('公益夥伴','社團法人中華信願榮景協會－夢飛行計畫'),
- ('報名資格',f'未滿 18 歲需監護人同意並有人陪同{T}'),
+ ('報名資格',f'未滿 18 歲需監護人同意並有人陪同。12 歲以下免費報名，如需要跑衣及完賽禮，請依表單填寫需求。{T}'),
  ('報名截止',f'待公布，額滿會提前截止{T}'),
  ('參加禮',f'號碼布、紀念 T 恤{T}'),('完賽禮',f'完賽證明{T}')]
 gifts=[('t-shirt','紀念 T 恤','--sky'),('identification-badge','號碼布','--violet'),('seal-check','完賽證明','--orange'),('drop','補給品','--pink')]
@@ -199,10 +199,10 @@ index+=sec('about','關於夢飛行',f'''<p class="lead">這場 6K 公益路跑�
 <li style="--c:var(--sky)"><h3>影響力</h3><p>分享理念，讓更多人認識夢飛行。</p></li>
 </ul>''','sky')
 index+=sec('guide','活動簡章',acc([
- ('報名方式',ul('線上填寫報名表，一人填一份。','送出後會取得報名編號，並收到通知信。','主辦單位確認後，報名狀態會改為「已確認」。','名額 500 人，額滿後系統會自動停止報名。')),
+ ('報名方式',ul('線上填寫報名表，一人填一份。','送出後會取得報名編號，並收到通知信。','主辦單位確認後，報名狀態會改為「已確認」。','額滿為止，額滿後系統會自動停止報名。')),
  ('報名費用與繳費',f'<p>報名費每人新臺幣 1,200 元。繳費方式與期限待公布。{T}</p>'),
  ('報到方式',f'<p>活動地點：臺北市大佳河濱公園，06:00 開始報到。詳細報到位置與應備證件待公布。{T}</p>'),
- ('退費與轉讓',f'<p>退費期限、手續費與名額轉讓規則待公布。{T}</p>'),
+ ('退費與轉讓',f'<p>報名資料送出並完成報名後，恕不接受退費。名額轉讓規則待公布。{T}</p>'),
  ('天候與延期',f'<p>遇颱風、豪雨等狀況的停辦或延期方式待公布。{T}</p>')]))
 index+=sec('flow','當日流程','<ol class="time stagger">'+''.join(f'<li><time>{a}</time><span>{b}</span></li>' for a,b in flow)+f'</ol><h3 class="sub">特色活動{T}</h3><ul class="pillars stagger">'+''.join(f'<li style="--c:var({c})"><h3>{a}</h3><p>{b}</p></li>' for a,b,c in feat)+'</ul>')
 index+=sec('gift','紀念品',f'<p class="lead">品項與樣式以主辦單位最後公布為準。{T}</p><ul class="gifts stagger">'+''.join(f'<li style="--c:var({c})"><div>{i(n)}</div>{t}</li>' for n,t,c in gifts)+'</ul>')
@@ -219,7 +219,7 @@ index+=sec('contact','聯絡我們',f'''<ul class="facts" style="margin:0">
 <li>{i('hand-heart')}<span>公益夥伴：社團法人中華信願榮景協會－夢飛行計畫</span></li>
 <li>{i('phone')}<span>聯絡電話：待公布{T}</span></li>
 <li>{i('envelope-simple')}<span>Email：待公布{T}</span></li></ul>''')+'</main>'
-page('index.html',f'{NAME}｜2027/2/20','2027 年 2 月 20 日 6K 公益路跑，名額 500 人。查看活動簡章、路線、紀念品與線上報名。',index,True)
+page('index.html',f'{NAME}｜2027/2/20','2027 年 2 月 20 日 6K 公益路跑，額滿為止。查看活動簡章、路線、紀念品與線上報名。',index,True)
 
 DEMO='<p class="warn" data-demo-only hidden>示範模式：可以試填，但資料不會送出，也不會儲存。</p>'
 reg=f'''<main id="main" class="page">
@@ -247,9 +247,10 @@ reg=f'''<main id="main" class="page">
 <label class="agree"><input type="checkbox" name="consent" required><span>我已閱讀個人資料使用說明與活動規範，並同意報名。替未成年人報名時，我是其法定代理人或已取得其同意。</span></label>
 <div class="hp" aria-hidden="true"><label>請留空<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <p class="err" role="alert" data-error hidden></p>
+<p class="note">報名資料送出並完成報名後，恕不接受退費。</p>
 <button class="btn" type="submit">送出報名</button>
 </form></main>'''
-page('register.html',f'線上報名｜{NAME}','6K 公益路跑線上報名，名額 500 人，額滿為止。',reg)
+page('register.html',f'線上報名｜{NAME}','6K 公益路跑線上報名，額滿為止。',reg)
 
 look=f'''<main id="main" class="page"><h1>報名查詢</h1><p>輸入報名編號與報名時填的手機。</p>{DEMO}
 <form id="lookup-form"><div class="two"><div class="f"><label for="id">報名編號</label><input id="id" name="id" required maxlength="20" autocomplete="off" placeholder="M9-0001-ABCD"></div>
