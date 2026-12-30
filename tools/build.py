@@ -74,7 +74,7 @@ spec=[('活動名稱','69∞ 讓愛無限・讓夢飛行 6K 公益路跑'),('活
  ('主辦單位','魔法師9公益路跑籌備團隊'),
  ('公益夥伴','社團法人中華信願榮景協會－夢飛行計畫'),
  ('報名資格',f'未滿 18 歲需監護人同意並有人陪同。12 歲以下免費報名，如需要跑衣及完賽禮，請依表單填寫需求。{T}'),
- ('報名截止','額滿為止'),
+ ('報名開始','2027/1/1 起'),('報名截止','額滿為止'),
  ('參加禮',f'號碼布、紀念 T 恤{T}'),('完賽禮',f'完賽證明{T}')]
 gifts=[('t-shirt','紀念 T 恤','--sky'),('identification-badge','號碼布','--violet'),('seal-check','完賽證明','--orange'),('drop','補給品','--pink')]
 flow=[('06:00','報到、物資領取、公益展示'),('07:00','開幕、公益理念介紹、暖身、安全宣導'),('08:00','6K 折返路跑、沿線補給與引導'),('09:30','完賽分享、夢想留言牆'),('10:30','公益倡議、感謝夥伴、閉幕')]
@@ -228,7 +228,7 @@ index+=sec('guide','活動簡章',acc([
  ('天候與延期',f'<p>遇颱風、豪雨等狀況的停辦或延期方式待公布。{T}</p>')]))
 index+=sec('flow','當日流程','<ol class="time stagger">'+''.join(f'<li><time>{a}</time><span>{b}</span></li>' for a,b in flow)+f'</ol><h3 class="sub">特色活動{T}</h3><ul class="pillars stagger">'+''.join(f'<li style="--c:var({c})"><h3>{a}</h3><p>{b}</p></li>' for a,b,c in feat)+'</ul>')
 index+=sec('gift','紀念品',f'<p class="lead">品項與樣式以主辦單位最後公布為準。{T}</p><ul class="gifts stagger">'+''.join(f'<li style="--c:var({c})"><div>{i(n)}</div>{t}</li>' for n,t,c in gifts)+'</ul>')
-index+=sec('route','活動路線',f'''<div class="slot">{i('map-trifold')}<p>6K 路線圖預留位置</p></div>
+index+=sec('route','活動路線',f'''<img class="routemap" src="assets/route.webp" width="1500" height="1000" loading="lazy" alt="6K 活動路線圖：臺北市大佳河濱公園基9號（大佳）疏散門為集合與起終點，沿基隆河原路線折返跑，全長 6 公里">
 <ul class="way"><li>{i('train-simple')}<span>大眾運輸：待公布{T}</span></li><li>{i('car')}<span>開車與停車：待公布{T}</span></li></ul>''')
 index+=sec('rules',f'活動規範<br><span class="tbd" style="margin:0">草稿待確認</span>',acc([
  ('健康與安全',ul('請先評估自己的身體狀況，有心血管疾病、氣喘等病史者，請先詢問醫師。','活動前充足睡眠、吃早餐並補充水分。','途中感到不適請立刻停下，向最近的工作人員求助。')),

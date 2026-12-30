@@ -332,3 +332,4 @@ details[open] summary{color:var(--magenta)}
 .about-cta{display:inline-flex;align-items:center;gap:8px;margin-top:8px}
 .about-cta .i{width:20px;height:20px}
 .back-home{margin-top:36px}
+.routemap{display:block;width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow-sm);margin-bottom:18px}
