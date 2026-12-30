@@ -154,6 +154,11 @@ story=f'''<div class="stage first reveal" style="--c:var(--pink)"><span class="s
 <li style="--c:var(--orange)"><h3>日本・大阪</h3><p>2026 年，台灣夢飛行第一次飛向日本大阪，四天三夜，帶孩子走進從沒想像過的風景。</p><div class="slot mini">{i('map-pin')}<p>大阪活動照片／影片（待補）</p></div></li>
 <li style="--c:var(--pink)"><h3>香港</h3><p>2025 年包機赴港，約 50 組家庭、近 190 人，一起走進海洋公園與迪士尼，經歷被世界擁抱的時刻。</p><div class="slot mini">{i('map-pin')}<p>香港活動照片／影片（待補）</p></div></li>
 </ul>
+<p class="cap">出發前，送機團在機場夾道祝福，為孩子拉開旅程的序幕。</p>
+<ul class="gallery stagger">
+<li><img src="assets/df/df-sendoff.webp" width="960" height="641" loading="lazy" alt="出發當天，送機團在機場夾道為孩子與家庭揮手祝福"></li>
+<li><img src="assets/df/df-joy.webp" width="960" height="720" loading="lazy" alt="夢飛行旅程中，孩子露出開心的笑容，和夥伴一起比出手勢"></li>
+</ul>
 <p class="cap">尼泊爾現場：牽小手，一起走。</p>
 <ul class="gallery stagger">
 <li><img src="assets/gallery/g1.webp" width="1100" height="813" loading="lazy" alt="夢飛行團隊在機場合影，手持「牽小手一起走」布條"></li>
@@ -175,6 +180,9 @@ story=f'''<div class="stage first reveal" style="--c:var(--pink)"><span class="s
 <li style="--c:var(--orange)"><h3>媽媽的收穫</h3><p>媽媽說，出發前從沒想過，會認識「一群令人如此不捨的朋友」。</p></li>
 <li style="--c:var(--sky)"><h3>最珍貴的回憶</h3><p>從陌生到一起聊天、玩耍、分享歡笑，這份情誼成了旅程裡最珍貴的收穫。</p></li>
 </ul>
+<ul class="gallery stagger">
+<li><img src="assets/df/df-family.webp" width="960" height="720" loading="lazy" alt="一家人在城堡前合影，一起看見更大的世界"></li>
+</ul>
 </div>
 
 <div class="stage reveal" style="--c:var(--purple)"><span class="step">05</span><div><h3>引發 · 義工故事</h3><p>看見自己也能成為一份力量</p></div></div>
@@ -185,6 +193,11 @@ story=f'''<div class="stage first reveal" style="--c:var(--pink)"><span class="s
 <li style="--c:var(--violet)"><h3>出發前的陪伴</h3><p>志工在出發前數個月，就一次次到孩子家中拜訪，慢慢和孩子、家庭建立信任。</p></li>
 <li style="--c:var(--orange)"><h3>旅程中的守護</h3><p>旅程中有醫療團隊與專屬志工全程陪伴，連需要特別照顧的孩子也能安心出遊。</p></li>
 <li style="--c:var(--pink)"><h3>一份長出來的信任</h3><p>孩子願意讓義工抱起、牽著一起走——那份熟悉，來自旅程之前就開始的陪伴。</p></li>
+</ul>
+<ul class="gallery stagger">
+<li><img src="assets/df/df-craft.webp" width="960" height="719" loading="lazy" alt="志工陪著孩子，一起完成桌上的小任務"></li>
+<li><img src="assets/df/df-hands.webp" width="960" height="639" loading="lazy" alt="大家手牽手圍成一圈，彼此打氣"></li>
+<li><img src="assets/df/df-hug.webp" width="960" height="640" loading="lazy" alt="旅程的最後，志工與孩子緊緊相擁"></li>
 </ul>
 <p class="note">這些故事之後會做成短影音、人物專訪或文字故事，讓你看見一群真實的人，為什麼願意為孩子付出自己的時間與熱情。</p>
 </div>
@@ -207,7 +220,7 @@ story=f'''<div class="stage first reveal" style="--c:var(--pink)"><span class="s
 <li style="--c:var(--sky)"><h3>影響力</h3><p>分享理念，讓更多人認識夢飛行。</p></li>
 </ul>
 </div>
-<p class="src">資料來源：經濟日報（2026/10/22）、工商時報（2025/08/12）、香港文匯報（2026/11/16）、信願榮景協會官網。故事細節為新聞報導改寫；孩子姓名與現場照片將於取得家長同意後補上，部分人數為各報約略值，正式數字以主辦單位與協會公布為準。</p>'''
+<p class="src">文字資料來源：經濟日報（2026/10/22）、工商時報（2025/08/12）、香港文匯報（2026/11/16）、信願榮景協會官網，內容為新聞報導改寫。活動照片由社團法人中華信願榮景協會提供並授權使用；個別當事人的具名將於取得同意後補上，部分人數為各報約略值，正式數字以主辦單位公布為準。</p>'''
 
 index+=sec('about','關於夢飛行',f'''<p class="lead">這場 6K 公益路跑，我們一起支持的是「夢飛行」——由社團法人中華信願榮景協會與台北 IN 義工團，長期陪伴身心障礙與中低收入家庭的孩子和家長，跨出生活中不曾想像的一步。</p>
 <blockquote class="say">我們的工作不是「圓夢」，<br>而是讓孩子「敢夢」。<cite>— 夢飛行計畫</cite></blockquote>
