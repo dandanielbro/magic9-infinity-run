@@ -204,8 +204,8 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 /* 區塊小標 + 標題欄 */
 .sec .head{align-self:start}
 .kick{display:block;margin-bottom:12px;font:700 .75rem/1.4 var(--num);letter-spacing:.2em;text-transform:uppercase;color:var(--magenta)}
-.sec .head h2{font:900 1.75rem/1.4 var(--serif);color:var(--ink)}
-.sec .head h2::after{content:"";display:block;width:40px;height:4px;margin-top:14px;border-radius:99px;background:var(--rainbow)}
+.sec .head h2,.sec .head h1{font:900 1.75rem/1.4 var(--serif);color:var(--ink)}
+.sec .head h2::after,.sec .head h1::after{content:"";display:block;width:40px;height:4px;margin-top:14px;border-radius:99px;background:var(--rainbow)}
 
 /* pillars：柔和卡片 */
 .pillars li{border-top:0;padding:24px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.2,.7,.2,1),box-shadow .28s}
@@ -324,3 +324,11 @@ details[open] summary{color:var(--magenta)}
 .stage h3{margin:0;font-size:1.3rem;color:var(--ink)}
 .stage p{margin:3px 0 0;color:var(--muted);font-size:.95rem}
 @media(max-width:820px){.stage{gap:13px;margin:40px 0 16px;padding-top:26px}.stage .step{width:46px;height:46px;font-size:1.15rem}.stage h3{font-size:1.15rem}}
+
+/* 主頁夢飛行精簡導引 + 前往子頁 */
+.journey{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:10px}
+.journey li{display:flex;align-items:center;gap:12px;font-weight:600;color:var(--ink);font-size:1.02rem}
+.journey li span{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.85rem;color:#fff;background:var(--c)}
+.about-cta{display:inline-flex;align-items:center;gap:8px;margin-top:8px}
+.about-cta .i{width:20px;height:20px}
+.back-home{margin-top:36px}

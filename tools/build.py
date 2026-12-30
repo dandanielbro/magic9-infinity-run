@@ -116,9 +116,7 @@ index+=sec('why','公益初衷',f'''<p class="lead">我們不只是為孩子的�
 <li style="--c:var(--violet)"><h3>健康路跑</h3><p>親子與一般民眾一起運動，重視安全與參與，不比速度。</p></li>
 <li style="--c:var(--orange)"><h3>愛心共好</h3><p>志工、企業與社區一起出力，讓公益延續下去。</p></li>
 </ul>''','sky')
-index+=sec('about','關於夢飛行',f'''<p class="lead">這場 6K 公益路跑，我們一起支持的是「夢飛行」。這一區會帶你一步步走近夢飛行——從認識、理解，到被真實的故事打動，最後明白：為什麼值得用自己的雙腳，為孩子而跑。</p>
-
-<div class="stage first reveal" style="--c:var(--pink)"><span class="step">01</span><div><h3>認識 · 理念與信念</h3><p>知道夢飛行為什麼存在</p></div></div>
+story=f'''<div class="stage first reveal" style="--c:var(--pink)"><span class="step">01</span><div><h3>認識 · 理念與信念</h3><p>知道夢飛行為什麼存在</p></div></div>
 <div class="reveal">
 <p>夢飛行由<b>社團法人中華信願榮景協會</b>與台北 IN 義工團共同推動，陪伴身心障礙與中低收入家庭的孩子和家長，跨出生活中不曾想像的一步。他們相信一件事：</p>
 <blockquote class="say">我們的工作不是「圓夢」，<br>而是讓孩子「敢夢」。<cite>— 夢飛行計畫</cite></blockquote>
@@ -208,7 +206,20 @@ index+=sec('about','關於夢飛行',f'''<p class="lead">這場 6K 公益路跑�
 <li style="--c:var(--orange)"><h3>能力與資源</h3><p>提供專業、企業資源與合作機會。</p></li>
 <li style="--c:var(--sky)"><h3>影響力</h3><p>分享理念，讓更多人認識夢飛行。</p></li>
 </ul>
-</div>''','sky')
+</div>'''
+
+index+=sec('about','關於夢飛行',f'''<p class="lead">這場 6K 公益路跑，我們一起支持的是「夢飛行」——由社團法人中華信願榮景協會與台北 IN 義工團，長期陪伴身心障礙與中低收入家庭的孩子和家長，跨出生活中不曾想像的一步。</p>
+<blockquote class="say">我們的工作不是「圓夢」，<br>而是讓孩子「敢夢」。<cite>— 夢飛行計畫</cite></blockquote>
+<p>我們用六個段落，帶你一步步走近夢飛行：</p>
+<ul class="journey">
+<li><span style="--c:var(--pink)">01</span>認識 · 理念與信念</li>
+<li><span style="--c:var(--violet)">02</span>理解 · 生命價值</li>
+<li><span style="--c:var(--orange)">03</span>信任 · 公益行動紀錄</li>
+<li><span style="--c:var(--magenta)">04</span>共鳴 · 家庭故事</li>
+<li><span style="--c:var(--purple)">05</span>引發 · 義工故事</li>
+<li><span style="--c:var(--sky)">06</span>行動 · 路跑與公益連結</li>
+</ul>
+<a class="btn about-cta" href="about.html">看夢飛行完整的故事 {i('arrow-right')}</a>''','sky')
 index+=sec('guide','活動簡章',acc([
  ('報名方式',ul('線上填寫報名表，一人填一份。','送出後會取得報名編號，並收到通知信。','主辦單位確認後，報名狀態會改為「已確認」。','額滿為止，額滿後系統會自動停止報名。')),
  ('報名費用與繳費',f'<p>報名費每人新臺幣 1,200 元。繳費方式與期限待公布。{T}</p>'),
@@ -231,6 +242,12 @@ index+=sec('contact','聯絡我們',f'''<ul class="facts" style="margin:0">
 <li>{i('phone')}<span>聯絡電話：待公布{T}</span></li>
 <li>{i('envelope-simple')}<span>Email：待公布{T}</span></li></ul>''')+'</main>'
 page('index.html',f'{NAME}｜2027/2/20','2027 年 2 月 20 日 6K 公益路跑，額滿為止。查看活動簡章、路線、紀念品與線上報名。',index,True)
+about_body=f'''<main id="main"><section id="about"><div class="wrap sec">
+<div class="head reveal"><span class="kick">Dream flight</span><h1>關於夢飛行</h1></div>
+<div class="reveal">{story}</div>
+<p class="back-home"><a class="btn second" href="index.html#guide">看活動簡章與報名</a></p>
+</div></section></main>'''
+page('about.html',f'關於夢飛行｜{NAME}','深入認識夢飛行：理念與信念、生命價值、公益行動紀錄，以及家庭與義工的真實故事，還有為什麼用一場 6K 路跑一起支持。',about_body,True)
 
 DEMO='<p class="warn" data-demo-only hidden>示範模式：可以試填，但資料不會送出，也不會儲存。</p>'
 reg=f'''<main id="main" class="page">
