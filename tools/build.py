@@ -74,7 +74,7 @@ spec=[('活動名稱','69∞ 讓愛無限・讓夢飛行 6K 公益路跑'),('活
  ('主辦單位','魔法師9公益路跑籌備團隊'),
  ('公益夥伴','社團法人中華信願榮景協會－夢飛行計畫'),
  ('報名資格',f'未滿 18 歲需監護人同意並有人陪同。12 歲以下免費報名，如需要跑衣及完賽禮，請依表單填寫需求。{T}'),
- ('報名截止',f'待公布，額滿會提前截止{T}'),
+ ('報名截止','額滿為止'),
  ('參加禮',f'號碼布、紀念 T 恤{T}'),('完賽禮',f'完賽證明{T}')]
 gifts=[('t-shirt','紀念 T 恤','--sky'),('identification-badge','號碼布','--violet'),('seal-check','完賽證明','--orange'),('drop','補給品','--pink')]
 flow=[('06:00','報到、物資領取、公益展示'),('07:00','開幕、公益理念介紹、暖身、安全宣導'),('08:00','6K 折返路跑、沿線補給與引導'),('09:30','完賽分享、夢想留言牆'),('10:30','公益倡議、感謝夥伴、閉幕')]
@@ -116,29 +116,39 @@ index+=sec('why','公益初衷',f'''<p class="lead">我們不只是為孩子的�
 <li style="--c:var(--violet)"><h3>健康路跑</h3><p>親子與一般民眾一起運動，重視安全與參與，不比速度。</p></li>
 <li style="--c:var(--orange)"><h3>愛心共好</h3><p>志工、企業與社區一起出力，讓公益延續下去。</p></li>
 </ul>''','sky')
-index+=sec('about','關於夢飛行',f'''<p class="lead">這場 6K 公益路跑，我們一起支持的是「夢飛行」。這一區想帶你從「知道夢飛行」，走到「真正理解夢飛行」。</p>
+index+=sec('about','關於夢飛行',f'''<p class="lead">這場 6K 公益路跑，我們一起支持的是「夢飛行」。這一區會帶你一步步走近夢飛行——從認識、理解，到被真實的故事打動，最後明白：為什麼值得用自己的雙腳，為孩子而跑。</p>
+
+<div class="stage first reveal" style="--c:var(--pink)"><span class="step">01</span><div><h3>認識 · 理念與信念</h3><p>知道夢飛行為什麼存在</p></div></div>
+<div class="reveal">
 <p>夢飛行由<b>社團法人中華信願榮景協會</b>與台北 IN 義工團共同推動，陪伴身心障礙與中低收入家庭的孩子和家長，跨出生活中不曾想像的一步。他們相信一件事：</p>
 <blockquote class="say">我們的工作不是「圓夢」，<br>而是讓孩子「敢夢」。<cite>— 夢飛行計畫</cite></blockquote>
-
-<h3 class="sub">夢飛行的信念</h3>
+<div class="film"><video controls preload="none" playsinline poster="assets/dreamflight-poster.webp"><source src="assets/dreamflight.mp4" type="video/mp4">你的瀏覽器不支援影片播放。</video></div>
 <ul class="pillars stagger">
 <li style="--c:var(--pink)"><h3>我們相信什麼</h3><p>每個孩子都值得擁有作夢的權利。不論出身、不論身體的限制，夢想都不該是奢侈品。</p></li>
-<li style="--c:var(--violet)"><h3>我們在創造什麼</h3><p>我們創造的不只是一趟旅程，而是一次「原來我也可以」的體驗。孩子帶回來的，是一輩子的自信與勇氣。</p></li>
 <li style="--c:var(--orange)"><h3>我們為何堅持</h3><p>因為我們看見，一次被好好對待的經驗，真的能改變孩子看待自己的方式，也改變一個家庭的氣氛。</p></li>
 <li style="--c:var(--sky)"><h3>和別人不一樣</h3><p>我們不只給資源，更長期「陪伴」。從家訪、旅程到回家之後，我們和家庭一起走，而不是只出現一天。</p></li>
-<li style="--c:var(--magenta)"><h3>為何路跑重要</h3><p>路跑讓更多人用自己的雙腳參與公益。每一步都是支持，也讓孩子知道：有一群陌生人，願意為他們而跑。</p></li>
 </ul>
+</div>
 
-<h3 class="sub">一段影像，看見夢飛行</h3>
-<div class="film"><video controls preload="none" playsinline poster="assets/dreamflight-poster.webp"><source src="assets/dreamflight.mp4" type="video/mp4">你的瀏覽器不支援影片播放。</video></div>
+<div class="stage reveal" style="--c:var(--violet)"><span class="step">02</span><div><h3>理解 · 生命價值</h3><p>理解夢飛行正在創造什麼</p></div></div>
+<div class="reveal">
+<p>夢飛行創造的，從來不只是一趟旅程，而是在孩子與家庭的生命裡，長出帶得走的力量。</p>
+<ul class="pillars four stagger">
+<li style="--c:var(--violet)"><h3>我們在創造什麼</h3><p>我們創造的不只是一趟旅程，而是一次「原來我也可以」的體驗。孩子帶回來的，是一輩子的自信與勇氣。</p></li>
+<li style="--c:var(--pink)"><h3>愛</h3><p>讓愛被看見，讓夢想被支持。用關懷、陪伴與行動，讓每個生命感受到被理解與尊重。</p></li>
+<li style="--c:var(--orange)"><h3>力量</h3><p>匯聚彼此的力量，把心中的愛化為行動，從一個人到一群人，共同創造改變。</p></li>
+<li style="--c:var(--sky)"><h3>勇敢</h3><p>跨越生命的限制，陪孩子與家庭勇敢追夢，也讓每位參與者重新連結自己的夢想。</p></li>
+</ul>
+</div>
 
+<div class="stage reveal" style="--c:var(--orange)"><span class="step">03</span><div><h3>信任 · 公益行動紀錄</h3><p>看見夢飛行真實的投入與成果</p></div></div>
+<div class="reveal">
 <h3 class="sub">我們怎麼陪伴一個孩子飛行</h3>
 <ol class="time stagger">
 <li><time>活動前</time><span>一次次家訪，認識每個孩子與家庭真正的需要與擔心。{M}</span></li>
 <li><time>活動中</time><span>全程陪伴，讓孩子在安全、被支持的環境裡，安心探索世界。</span></li>
 <li><time>活動後</time><span>持續關心，把旅程裡長出的勇氣，一點一點帶回每天的生活。</span></li>
 </ol>
-
 <h3 class="sub">夢飛行的足跡</h3>
 <p>從台灣出發，夢飛行帶著孩子與家庭，走向更遠的世界。</p>
 <ul class="pillars stagger">
@@ -155,8 +165,10 @@ index+=sec('about','關於夢飛行',f'''<p class="lead">這場 6K 公益路跑�
 <li><img src="assets/gallery/g5.webp" width="1100" height="619" loading="lazy" alt="一群尼泊爾女學生開心比出勝利手勢"></li>
 <li><img src="assets/gallery/g6.webp" width="1100" height="619" loading="lazy" alt="志工與孩子相擁道別"></li>
 </ul>
+</div>
 
-<h3 class="sub">夢飛行，究竟改變了什麼？</h3>
+<div class="stage reveal" style="--c:var(--magenta)"><span class="step">04</span><div><h3>共鳴 · 家庭故事</h3><p>感受夢飛行對一個家庭的意義</p></div></div>
+<div class="reveal">
 <blockquote class="say">對有些孩子來說，搭飛機是再平常不過的事；<br>但對有些家庭，這是一個從來不敢想像的夢想。<br>夢飛行想做的，不只是帶孩子飛向世界，<br>而是讓他們相信：自己的夢想，值得被實現。</blockquote>
 <p>以下用一個家庭的故事，讓你看見夢飛行帶來的改變。{M}</p>
 <ul class="pillars four stagger">
@@ -165,10 +177,11 @@ index+=sec('about','關於夢飛行',f'''<p class="lead">這場 6K 公益路跑�
 <li style="--c:var(--orange)"><h3>孩子的改變</h3><p>完成飛行夢想後，孩子變得更願意嘗試，也更相信自己。</p></li>
 <li style="--c:var(--sky)"><h3>家長的喘息</h3><p>在旅程中，家長也得到難得的休息、感動，與被支持的力量。</p></li>
 </ul>
-<p>而陪在孩子身邊的義工，自己也在這段路上，被悄悄改變了。</p>
+</div>
 
-<h3 class="sub">義工故事</h3>
-<p>夢飛行的背後，是一群願意把時間、熱情與力量投入其中的義工。</p>
+<div class="stage reveal" style="--c:var(--purple)"><span class="step">05</span><div><h3>引發 · 義工故事</h3><p>看見自己也能成為一份力量</p></div></div>
+<div class="reveal">
+<p>而陪在孩子身邊的義工，自己也在這段路上，被悄悄改變了。夢飛行的背後，是一群願意把時間、熱情與力量投入其中的人。</p>
 <blockquote class="say">我以為自己是去付出，<br>後來才發現，得到最多的是我自己。<cite>— IN 義工（示範內容・待補）</cite></blockquote>
 <ul class="pillars stagger">
 <li style="--c:var(--violet)"><h3>為什麼加入 IN</h3><p>一次偶然的參與，讓我決定留下來，和這群人一起做點什麼。{M}</p></li>
@@ -176,13 +189,11 @@ index+=sec('about','關於夢飛行',f'''<p class="lead">這場 6K 公益路跑�
 <li style="--c:var(--pink)"><h3>夢飛行改變了我</h3><p>原本以為是去幫忙，後來帶走的，是對生活全新的眼光。{M}</p></li>
 </ul>
 <p class="note">這些故事之後會做成短影音、人物專訪或文字故事，讓你看見一群真實的人，為什麼願意為孩子付出自己的時間與熱情。</p>
+</div>
 
-<h3 class="sub">愛 × 力量 × 勇敢</h3>
-<ul class="pillars stagger">
-<li style="--c:var(--pink)"><h3>愛</h3><p>讓愛被看見，讓夢想被支持。用關懷、陪伴與行動，讓每個生命感受到被理解與尊重。</p></li>
-<li style="--c:var(--violet)"><h3>力量</h3><p>匯聚彼此的力量，把心中的愛化為行動，從一個人到一群人，共同創造改變。</p></li>
-<li style="--c:var(--orange)"><h3>勇敢</h3><p>跨越生命的限制，陪孩子與家庭勇敢追夢，也讓每位參與者重新連結自己的夢想。</p></li>
-</ul>
+<div class="stage reveal" style="--c:var(--sky)"><span class="step">06</span><div><h3>行動 · 路跑與公益連結</h3><p>為什麼我們用一場路跑，傳達夢飛行</p></div></div>
+<div class="reveal">
+<p class="lead">路跑，讓更多人用自己的雙腳參與公益。每一步都是支持，也讓孩子知道：有一群陌生人，願意為他們而跑。這就是我們選擇用一場 6K，把夢飛行帶到更多人面前的原因。</p>
 <h3 class="sub">69∞ 的意思</h3>
 <ul class="meaning stagger">
 <li><b>6</b><span><b>勇敢出發</b>：六公里，象徵每個人勇敢出發的起點。</span></li>
@@ -196,7 +207,8 @@ index+=sec('about','關於夢飛行',f'''<p class="lead">這場 6K 公益路跑�
 <li style="--c:var(--violet)"><h3>時間</h3><p>了解並參與志工服務。</p></li>
 <li style="--c:var(--orange)"><h3>能力與資源</h3><p>提供專業、企業資源與合作機會。</p></li>
 <li style="--c:var(--sky)"><h3>影響力</h3><p>分享理念，讓更多人認識夢飛行。</p></li>
-</ul>''','sky')
+</ul>
+</div>''','sky')
 index+=sec('guide','活動簡章',acc([
  ('報名方式',ul('線上填寫報名表，一人填一份。','送出後會取得報名編號，並收到通知信。','主辦單位確認後，報名狀態會改為「已確認」。','額滿為止，額滿後系統會自動停止報名。')),
  ('報名費用與繳費',f'<p>報名費每人新臺幣 1,200 元。繳費方式與期限待公布。{T}</p>'),
