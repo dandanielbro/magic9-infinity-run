@@ -2,7 +2,7 @@
 window.RUN_CONFIG = {
   // Google Apps Script 部署後的網址（https://script.google.com/macros/s/…/exec）
   // 留空 = 示範模式：報名表可以操作，但資料不會送出或儲存
-  API_URL: "https://script.google.com/macros/s/AKfycbw70AvCBxjYQ4XS0Mm3hRZvQZNpq4c4tjlVNFTTLZ7H-z3eF1hz1R9AkCXXq39nUA2y/exec",
+  API_URL: "https://script.google.com/macros/s/AKfycbyAAoVbnglr4uSWh7SXMd1x9tGsNqbRngoG3oOPTC9MLNidCVzROUDufLicQYsK4mMq/exec",
 
   // 活動日期
   EVENT_DATE: "2027-02-20",
