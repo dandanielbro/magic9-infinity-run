@@ -1,7 +1,7 @@
 """產生 docs/ 裡的三個頁面：python3 tools/build.py（內容都在這個檔案裡改）"""
 import os
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','docs')
-BASE='https://dandanielbro.github.io/magic9-infinity-run/'   # 換網域時改這裡
+BASE='https://dreamflightrun.com/'   # 換網域時改這裡
 PREVIEW=True   # 內容定案、正式上線時改成 False：拿掉預覽提示並允許 Google 收錄
 T='<span class="tbd">待確認</span>'
 M='<span class="tbd mock">示範內容・待補真實素材</span>'   # 標記：這段是示範文字，等主辦方補真實內容
