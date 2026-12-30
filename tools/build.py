@@ -143,16 +143,16 @@ story=f'''<div class="stage first reveal" style="--c:var(--pink)"><span class="s
 <div class="reveal">
 <h3 class="sub">我們怎麼陪伴一個孩子飛行</h3>
 <ol class="time stagger">
-<li><time>活動前</time><span>一次次家訪，認識每個孩子與家庭真正的需要與擔心。{M}</span></li>
+<li><time>活動前</time><span>出發前數個月，志工一次次到家裡拜訪，認識每個孩子與家庭真正的需要與擔心。</span></li>
 <li><time>活動中</time><span>全程陪伴，讓孩子在安全、被支持的環境裡，安心探索世界。</span></li>
 <li><time>活動後</time><span>持續關心，把旅程裡長出的勇氣，一點一點帶回每天的生活。</span></li>
 </ol>
 <h3 class="sub">夢飛行的足跡</h3>
-<p>從台灣出發，夢飛行帶著孩子與家庭，走向更遠的世界。</p>
+<p>夢飛行源於香港，台灣自 2018 年開始舉辦，帶著一屆屆孩子與家庭，走向更遠的世界。</p>
 <ul class="pillars stagger">
 <li style="--c:var(--violet)"><h3>尼泊爾</h3><p>到偏鄉與孩子「牽小手、一起走」，把物資與陪伴帶到更遠的地方。</p></li>
-<li style="--c:var(--orange)"><h3>日本・大阪</h3><p>帶孩子完成第一次出國飛行，走進從沒想像過的風景。{M}</p><div class="slot mini">{i('map-pin')}<p>大阪活動照片／影片（待補）</p></div></li>
-<li style="--c:var(--pink)"><h3>香港</h3><p>跨出海外，讓更多孩子與家庭一起經歷被世界擁抱的時刻。{M}</p><div class="slot mini">{i('map-pin')}<p>香港活動照片／影片（待補）</p></div></li>
+<li style="--c:var(--orange)"><h3>日本・大阪</h3><p>2026 年，台灣夢飛行第一次飛向日本大阪，四天三夜，帶孩子走進從沒想像過的風景。</p><div class="slot mini">{i('map-pin')}<p>大阪活動照片／影片（待補）</p></div></li>
+<li style="--c:var(--pink)"><h3>香港</h3><p>2025 年包機赴港，約 50 組家庭、近 190 人，一起走進海洋公園與迪士尼，經歷被世界擁抱的時刻。</p><div class="slot mini">{i('map-pin')}<p>香港活動照片／影片（待補）</p></div></li>
 </ul>
 <p class="cap">尼泊爾現場：牽小手，一起走。</p>
 <ul class="gallery stagger">
@@ -168,23 +168,23 @@ story=f'''<div class="stage first reveal" style="--c:var(--pink)"><span class="s
 <div class="stage reveal" style="--c:var(--magenta)"><span class="step">04</span><div><h3>共鳴 · 家庭故事</h3><p>感受夢飛行對一個家庭的意義</p></div></div>
 <div class="reveal">
 <blockquote class="say">對有些孩子來說，搭飛機是再平常不過的事；<br>但對有些家庭，這是一個從來不敢想像的夢想。<br>夢飛行想做的，不只是帶孩子飛向世界，<br>而是讓他們相信：自己的夢想，值得被實現。</blockquote>
-<p>以下用一個家庭的故事，讓你看見夢飛行帶來的改變。{M}</p>
+<p>以下用 2026 年大阪旅程中、一個家庭的真實故事，讓你看見夢飛行帶來的改變。</p>
 <ul class="pillars four stagger">
-<li style="--c:var(--pink)"><h3>出發前</h3><p>孩子第一次搭飛機前的期待與想像——原來我也可以去那麼遠的地方。</p></li>
-<li style="--c:var(--violet)"><h3>家長的掙扎</h3><p>對這個家庭來說，「出國」曾經是一件困難到不敢想的事。</p></li>
-<li style="--c:var(--orange)"><h3>孩子的改變</h3><p>完成飛行夢想後，孩子變得更願意嘗試，也更相信自己。</p></li>
-<li style="--c:var(--sky)"><h3>家長的喘息</h3><p>在旅程中，家長也得到難得的休息、感動，與被支持的力量。</p></li>
+<li style="--c:var(--pink)"><h3>一個勇敢的孩子</h3><p>一位七歲的罕病孩子，和媽媽一起踏上人生第一次的大阪之旅。</p></li>
+<li style="--c:var(--violet)"><h3>旅程中</h3><p>在大阪的動物園餵小鹿、逛遊樂園，旅途中剛好過了一個特別的生日。</p></li>
+<li style="--c:var(--orange)"><h3>媽媽的收穫</h3><p>媽媽說，出發前從沒想過，會認識「一群令人如此不捨的朋友」。</p></li>
+<li style="--c:var(--sky)"><h3>最珍貴的回憶</h3><p>從陌生到一起聊天、玩耍、分享歡笑，這份情誼成了旅程裡最珍貴的收穫。</p></li>
 </ul>
 </div>
 
 <div class="stage reveal" style="--c:var(--purple)"><span class="step">05</span><div><h3>引發 · 義工故事</h3><p>看見自己也能成為一份力量</p></div></div>
 <div class="reveal">
 <p>而陪在孩子身邊的義工，自己也在這段路上，被悄悄改變了。夢飛行的背後，是一群願意把時間、熱情與力量投入其中的人。</p>
-<blockquote class="say">我以為自己是去付出，<br>後來才發現，得到最多的是我自己。<cite>— IN 義工（示範內容・待補）</cite></blockquote>
+<p>在夢飛行，陪伴不是只在旅程中——義工在出發前數個月，就開始一次次走進孩子的家。</p>
 <ul class="pillars stagger">
-<li style="--c:var(--violet)"><h3>為什麼加入 IN</h3><p>一次偶然的參與，讓我決定留下來，和這群人一起做點什麼。{M}</p></li>
-<li style="--c:var(--orange)"><h3>最感動的一刻</h3><p>第一次陪孩子飛行時，看見他眼裡的光，那個畫面我到現在都忘不了。{M}</p></li>
-<li style="--c:var(--pink)"><h3>夢飛行改變了我</h3><p>原本以為是去幫忙，後來帶走的，是對生活全新的眼光。{M}</p></li>
+<li style="--c:var(--violet)"><h3>出發前的陪伴</h3><p>志工在出發前數個月，就一次次到孩子家中拜訪，慢慢和孩子、家庭建立信任。</p></li>
+<li style="--c:var(--orange)"><h3>旅程中的守護</h3><p>旅程中有醫療團隊與專屬志工全程陪伴，連需要特別照顧的孩子也能安心出遊。</p></li>
+<li style="--c:var(--pink)"><h3>一份長出來的信任</h3><p>孩子願意讓義工抱起、牽著一起走——那份熟悉，來自旅程之前就開始的陪伴。</p></li>
 </ul>
 <p class="note">這些故事之後會做成短影音、人物專訪或文字故事，讓你看見一群真實的人，為什麼願意為孩子付出自己的時間與熱情。</p>
 </div>
@@ -206,7 +206,8 @@ story=f'''<div class="stage first reveal" style="--c:var(--pink)"><span class="s
 <li style="--c:var(--orange)"><h3>能力與資源</h3><p>提供專業、企業資源與合作機會。</p></li>
 <li style="--c:var(--sky)"><h3>影響力</h3><p>分享理念，讓更多人認識夢飛行。</p></li>
 </ul>
-</div>'''
+</div>
+<p class="src">資料來源：經濟日報（2026/10/22）、工商時報（2025/08/12）、香港文匯報（2026/11/16）、信願榮景協會官網。故事細節為新聞報導改寫；孩子姓名與現場照片將於取得家長同意後補上，部分人數為各報約略值，正式數字以主辦單位與協會公布為準。</p>'''
 
 index+=sec('about','關於夢飛行',f'''<p class="lead">這場 6K 公益路跑，我們一起支持的是「夢飛行」——由社團法人中華信願榮景協會與台北 IN 義工團，長期陪伴身心障礙與中低收入家庭的孩子和家長，跨出生活中不曾想像的一步。</p>
 <blockquote class="say">我們的工作不是「圓夢」，<br>而是讓孩子「敢夢」。<cite>— 夢飛行計畫</cite></blockquote>

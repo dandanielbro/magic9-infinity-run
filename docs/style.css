@@ -333,3 +333,4 @@ details[open] summary{color:var(--magenta)}
 .about-cta .i{width:20px;height:20px}
 .back-home{margin-top:36px}
 .routemap{display:block;width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow-sm);margin-bottom:18px}
+.src{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:.82rem;line-height:1.75;color:var(--muted)}
