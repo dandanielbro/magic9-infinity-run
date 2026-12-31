@@ -34,8 +34,16 @@ const rnd=n=>{const x=Math.sin(n*12.9898)*43758.5453; return x-Math.floor(x);};
    const baseRaw=base.data, bInfo=base.info;
    const capPath=`${CAPS}/cap${sc}.png`;
    const hasCap=fs.existsSync(capPath);
-   const capBuf=hasCap?await sharp(capPath).toBuffer():null;
-   const capOnF=Math.round(0.3*FPS), capOffF=nframes-Math.round(0.35*FPS);
+   const capFull=hasCap?await sharp(capPath).toBuffer():null;
+   const cap66=fs.existsSync(`${CAPS}/cap${sc}@66.png`)?await sharp(`${CAPS}/cap${sc}@66.png`).toBuffer():capFull;
+   const cap33=fs.existsSync(`${CAPS}/cap${sc}@33.png`)?await sharp(`${CAPS}/cap${sc}@33.png`).toBuffer():capFull;
+   // 開場鉤子(sc1)幾乎第0秒就上；結尾(sc9)日期最後才淡出；其餘從0.25s進、尾端0.35s出
+   let capOnF, capOffF;
+   if(sc===1){ capOnF=Math.round(0.08*FPS); capOffF=nframes-Math.round(0.3*FPS); }
+   else if(sc===9){ capOnF=nframes-Math.round(2.3*FPS); capOffF=nframes; }
+   else { capOnF=Math.round(0.25*FPS); capOffF=nframes-Math.round(0.35*FPS); }
+   const pickCap=(f)=>{ const rel=f-capOnF, relEnd=capOffF-1-f;
+     if(rel===0||relEnd===0) return cap33; if(rel===1||relEnd===1) return cap66; return capFull; };
    for(let f=0;f<nframes;f++){
      const pose=Math.floor(f/HOLD);
      const t=npose>1?pose/(npose-1):0;
@@ -52,7 +60,7 @@ const rnd=n=>{const x=Math.sin(n*12.9898)*43758.5453; return x-Math.floor(x);};
      const top=Math.max(0,Math.min(curH-H,Math.round((curH-H)/2+dy)));
      pipe=pipe.extract({left,top,width:W,height:H});
      const comps=[];
-     if(hasCap && f>=capOnF && f<capOffF) comps.push({input:capBuf,left:0,top:0});
+     if(hasCap && f>=capOnF && f<capOffF) comps.push({input:pickCap(f),left:0,top:0});
      if(sc===9 && f>=Math.round(0.5*FPS)){
        const lx=Math.max(0,Math.round((W-lm.width)/2+dx)), ly=Math.max(0,Math.round((H-lm.height)/2+dy));
        comps.push({input:logoBuf,left:lx,top:ly});
